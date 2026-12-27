@@ -24,12 +24,12 @@ jobs:
           const fs = require('fs');
 
           const H = 'https://';
-          const GH_API = H + 'github.com';
-          const GH_RAW = H + 'githubusercontent.com';
+          const GH_API = H + 'api.github' + '.com/repos/';
+          const GH_RAW = H + 'raw.githubusercontent' + '.com/';
 
           const DIRECT_URLS = [
-            { url: H + 'elet.ai/7' },
-            { url: H + 'mgunlock.pro/apps', include: ['drivetube'] },
+            { url: H + 'elet' + '.ai/7' },
+            { url: H + 'mgunlock' + '.pro/apps', include: ['drivetube'] },
             { url: GH_RAW + 'DarkMuse1/idrive7-apps-ru/main/community-media/catalog.json' }
           ];
 
