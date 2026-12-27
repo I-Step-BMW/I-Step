@@ -30,7 +30,7 @@ jobs:
           const DIRECT_URLS = [
             { url: H + 'elet' + '.ai/7' },
             { url: H + 'mgunlock' + '.pro/apps', include: ['drivetube'] },
-            { url: GH_RAW + 'DarkMuse1/idrive7-apps-ru/main/community-media/catalog.json' }
+            { url: GH_RAW + 'DarkMuse1/idrive7-apps-ru/main/community-media/catalog.json', repo: 'DarkMuse1/idrive7-apps-ru', ref: 'main', basePath: 'community-media/' }
           ];
 
           const GITHUB_RELEASES = [
@@ -58,6 +58,21 @@ jobs:
             return res.json();
           }
 
+          function fixRelativeUrls(item, repo, ref, basePath = '') {
+            const prefix = `${GH_RAW}${repo}/${ref}/${basePath}`;
+            if (item.artifact && item.artifact.url && !item.artifact.url.startsWith('http')) {
+              item.artifact.url = prefix + item.artifact.url.replace(/^\.?\//, '');
+            }
+            if (item.icon && !item.icon.startsWith('http')) {
+              item.icon = prefix + item.icon.replace(/^\.?\//, '');
+            }
+            if (!item.artifact && repo) {
+              item.repo = item.repo || repo;
+              item.ref = item.ref || ref;
+            }
+            return item;
+          }
+
           function filterComponents(all, include) {
             if (!include) return all;
             const map = new Map(all.map(c => [c.id, c]));
@@ -76,6 +91,39 @@ jobs:
             return all.filter(c => needed.has(c.id));
           }
 
+          async function parseMguRepo(repo, branch) {
+            const repoJson = await fetchJson(`${GH_RAW}${repo}/${branch}/mgu-repo.json`);
+            const comps = [];
+            if (Array.isArray(repoJson.components)) {
+              return repoJson.components.map(c => fixRelativeUrls(c, repo, branch));
+            }
+            const appList = Array.isArray(repoJson.apps) ? repoJson.apps : Object.values(repoJson.apps || {});
+            for (const entry of appList) {
+              let p = typeof entry === 'string' ? entry : (entry.path || entry.dir || entry.appPath || entry.id);
+              if (!p) continue;
+              if (!p.includes('/')) p = `apps/${p}`;
+              try {
+                const appJson = await fetchJson(`${GH_RAW}${repo}/${branch}/${p}/app.json`);
+                comps.push({ ...appJson, kind: 'app', repo, ref: branch, appPath: p });
+              } catch (e) {
+                console.error('Skip app:', repo, p, e.message);
+              }
+            }
+            const toolList = Array.isArray(repoJson.native) ? repoJson.native : Object.values(repoJson.native || {});
+            for (const entry of toolList) {
+              let p = typeof entry === 'string' ? entry : (entry.path || entry.dir || entry.appPath || entry.id);
+              if (!p) continue;
+              if (!p.includes('/')) p = `native/${p}`;
+              try {
+                const compJson = await fetchJson(`${GH_RAW}${repo}/${branch}/${p}/component.json`);
+                comps.push({ ...compJson, kind: 'tool', optional: true, repo, ref: branch, appPath: p });
+              } catch (e) {
+                console.error('Skip tool:', repo, p, e.message);
+              }
+            }
+            return comps;
+          }
+
           async function main() {
             const collected = new Map();
             const addItems = (items) => {
@@ -92,8 +140,9 @@ jobs:
               try {
                 const data = await fetchJson(src.url);
                 if (Array.isArray(data.components)) {
-                  addItems(filterComponents(data.components, src.include));
-                  console.log('OK URL:', src.url);
+                  const items = data.components.map(c => src.repo ? fixRelativeUrls(c, src.repo, src.ref, src.basePath) : c);
+                  addItems(filterComponents(items, src.include));
+                  console.log('OK URL:', src.url, items.length);
                 }
               } catch (e) {
                 console.error('Failed URL:', src.url, e.message);
@@ -109,7 +158,9 @@ jobs:
                   const catAsset = (rel.assets || []).find(a => ['catalog.json', 'mgu-store.json', 'mgu-repo.json'].includes(a.name));
                   if (catAsset) {
                     const data = await fetchJson(catAsset.browser_download_url);
-                    if (Array.isArray(data.components)) comps.push(...data.components);
+                    if (Array.isArray(data.components)) {
+                      comps.push(...data.components.map(c => fixRelativeUrls(c, src.repo, rel.tag_name)));
+                    }
                   }
                 }
                 if (comps.length === 0) {
@@ -117,11 +168,14 @@ jobs:
                     try {
                       const data = await fetchJson(`${GH_RAW}${src.repo}/main/${fname}`);
                       if (Array.isArray(data.components)) {
-                        comps.push(...data.components);
+                        comps.push(...data.components.map(c => fixRelativeUrls(c, src.repo, 'main')));
                         break;
                       }
                     } catch (_) {}
                   }
+                }
+                if (comps.length === 0) {
+                  comps.push(...await parseMguRepo(src.repo, 'main'));
                 }
                 addItems(filterComponents(comps, src.include));
                 console.log('OK Releases:', src.repo, comps.length);
@@ -132,45 +186,18 @@ jobs:
 
             for (const src of GITHUB_BRANCHES) {
               try {
-                const comps = [];
-                let loadedFromCatalog = false;
+                let comps = [];
                 for (const fname of ['catalog.json', 'mgu-store.json']) {
                   try {
                     const data = await fetchJson(`${GH_RAW}${src.repo}/${src.branch}/${fname}`);
                     if (Array.isArray(data.components)) {
-                      comps.push(...data.components);
-                      loadedFromCatalog = true;
+                      comps = data.components.map(c => fixRelativeUrls(c, src.repo, src.branch));
                       break;
                     }
                   } catch (_) {}
                 }
-                if (!loadedFromCatalog) {
-                  const repoJson = await fetchJson(`${GH_RAW}${src.repo}/${src.branch}/mgu-repo.json`);
-                  for (const entry of (repoJson.apps || [])) {
-                    let p = typeof entry === 'string' ? entry : (entry.path || entry.dir || entry.id);
-                    if (!p.includes('/')) p = `apps/${p}`;
-                    const appJson = await fetchJson(`${GH_RAW}${src.repo}/${src.branch}/${p}/app.json`);
-                    comps.push({
-                      ...appJson,
-                      kind: 'app',
-                      repo: src.repo,
-                      ref: src.branch,
-                      appPath: p
-                    });
-                  }
-                  for (const entry of (repoJson.native || [])) {
-                    let p = typeof entry === 'string' ? entry : (entry.path || entry.dir || entry.id);
-                    if (!p.includes('/')) p = `native/${p}`;
-                    const compJson = await fetchJson(`${GH_RAW}${src.repo}/${src.branch}/${p}/component.json`);
-                    comps.push({
-                      ...compJson,
-                      kind: 'tool',
-                      optional: true,
-                      repo: src.repo,
-                      ref: src.branch,
-                      appPath: p
-                    });
-                  }
+                if (comps.length === 0) {
+                  comps = await parseMguRepo(src.repo, src.branch);
                 }
                 addItems(filterComponents(comps, src.include));
                 console.log('OK Branch:', src.repo, comps.length);
