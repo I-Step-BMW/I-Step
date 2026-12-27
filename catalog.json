@@ -1,5 +1,305 @@
 {
   "schema": 2,
   "name": "I-Step",
-  "components": []
+  "components": [
+    {
+      "id": "rezka_touch",
+      "title": "Elet Media",
+      "version": "0.4.100",
+      "kind": "app",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "mgu-deploy": "0.8.34",
+        "mgu-updater": "0.8.65",
+        "mgu-render": "0.6.29",
+        "mgu-uplink": "0.7.20",
+        "mgu-python": "1.0.3",
+        "mgu-browser-engine": "0.1.0",
+        "jap-node22": "22.23.4",
+        "rezka-video-d": "0.2.9",
+        "rezka-vk-guest": "0.2.9",
+        "elet-channel": "0.1.2"
+      },
+      "artifact": {
+        "name": "rezka_touch@0.4.100.tgz",
+        "url": "https://elet-updates.elet.ai/store/id7/rezka_touch@0.4.100.tgz",
+        "sha256": "9dc8eded3c7a3ea006e81438fdcc1cd47e6a4d28e6e9353642be5a3dcd9fcb1d",
+        "size": 8056866
+      },
+      "description": "iDrive 7 only. Install in Park. Store includes all required services.",
+      "texts": {
+        "ru": {
+          "title": "Elet Media",
+          "description": "Только iDrive 7. Установка в P. Магазин сам установит все нужные службы."
+        }
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "mgu-render",
+      "kind": "tool",
+      "version": "0.6.29",
+      "title": "MGU Renderer",
+      "texts": {
+        "ru": {
+          "title": "MGU Renderer"
+        }
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {},
+      "optional": true,
+      "artifact": {
+        "name": "mgu-render@0.6.29.tgz",
+        "url": "https://github.com/robertnisipeanu/mgu-store/releases/download/mgu-render%400.6.29/mgu-render%400.6.29.tgz",
+        "sha256": "f14045fe717f2969723e8562451d74fab07e93a6233cdc149eaf94aef9c44f0a",
+        "size": 106652
+      },
+      "mguProvides": "renderer",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "mgu-uplink",
+      "kind": "tool",
+      "version": "0.7.20",
+      "title": "MGU Uplink",
+      "texts": {
+        "ru": {
+          "title": "MGU Uplink"
+        }
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {},
+      "optional": true,
+      "artifact": {
+        "name": "mgu-uplink@0.7.20.tgz",
+        "url": "https://github.com/robertnisipeanu/mgu-store/releases/download/mgu-uplink%400.7.20/mgu-uplink%400.7.20.tgz",
+        "sha256": "0ab6292aa1dded4e4e9bd4a6b4def3d79613b3396c34d5457e7812c08770e72f",
+        "size": 3544182
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "mgu-python",
+      "kind": "tool",
+      "version": "1.0.3",
+      "title": "Python",
+      "texts": {
+        "ru": {
+          "title": "Python"
+        }
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {},
+      "optional": true,
+      "artifact": {
+        "name": "mgu-python@1.0.3.tgz",
+        "url": "https://github.com/robertnisipeanu/mgu-store/releases/download/mgu-python%401.0.3/mgu-python%401.0.3.tgz",
+        "sha256": "98ce27bcee265ba6846446ad7867193fbdc9e0447195dbf22bcfaabf7e2f2533",
+        "size": 14441404
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "mgu-browser-engine",
+      "kind": "tool",
+      "version": "0.1.0",
+      "title": "Chromium engine",
+      "texts": {
+        "ru": {
+          "title": "Движок Chromium"
+        }
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "mgu-deploy": "0.7.17"
+      },
+      "optional": true,
+      "artifact": {
+        "name": "mgu-browser-engine@0.1.0.tgz",
+        "url": "https://github.com/pllanaio/mgu-browser/releases/download/v0.10.0/mgu-browser-engine%400.1.0.tgz",
+        "sha256": "0b6a73c964354214262d01f2d9bec2d0ab253cac8d27de04708912e804ef0874",
+        "size": 181048639
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "jap-node22",
+      "kind": "tool",
+      "version": "22.23.4",
+      "title": "Node.js 22",
+      "texts": {
+        "ru": {
+          "title": "Node.js 22"
+        }
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {},
+      "optional": true,
+      "artifact": {
+        "name": "jap-node22@22.23.4.tgz",
+        "url": "https://github.com/waliworld/iDrive8-RideTube/releases/download/stable-1/jap-node22@22.23.4.tgz",
+        "sha256": "96e78d2f70c8febbd415ec758e227616b585134a02d50132b6a74499e44ac50a",
+        "size": 50538736
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "rezka-video-d",
+      "kind": "tool",
+      "version": "0.2.9",
+      "title": "Elet Media · Video",
+      "texts": {
+        "ru": {
+          "title": "Elet Media · Видео"
+        }
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "mgu-render": "0.6.29"
+      },
+      "optional": true,
+      "artifact": {
+        "name": "rezka-video-d@0.2.9.tgz",
+        "url": "https://elet-updates.elet.ai/store/id7/rezka-video-d@0.2.9.tgz",
+        "sha256": "3e68eaf27208d8d739bdb42a2d1c6999185410600b5bfb833471cee011501047",
+        "size": 494495
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "rezka-vk-guest",
+      "kind": "tool",
+      "version": "0.2.9",
+      "title": "Elet Media · VK",
+      "texts": {
+        "ru": {
+          "title": "Elet Media · VK"
+        }
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "mgu-browser-engine": "0.1.0",
+        "jap-node22": "22.23.4",
+        "mgu-python": "1.0.3",
+        "mgu-uplink": "0.7.20"
+      },
+      "optional": true,
+      "artifact": {
+        "name": "rezka-vk-guest@0.2.9.tgz",
+        "url": "https://elet-updates.elet.ai/store/id7/rezka-vk-guest@0.2.9.tgz",
+        "sha256": "08f935243ead169d0171caadca2059b0d13904033a2a092537a79f6a3599cd41",
+        "size": 13499192
+      },
+      "uninstallable": true,
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "elet-channel",
+      "kind": "tool",
+      "version": "0.1.2",
+      "title": "Elet Media updates",
+      "optional": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "mgu-deploy": "0.8.34"
+      },
+      "artifact": {
+        "name": "elet-channel@0.1.2.tgz",
+        "url": "https://elet-updates.elet.ai/store/id7/elet-channel@0.1.2.tgz",
+        "size": 23196,
+        "sha256": "dd4614aa2145b3362a8b9c252ae80358c9841ed2f4f185945fde8de6480801c0"
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "drivetube",
+      "kind": "app",
+      "title": "DriveTube",
+      "description": "Видео в машине: неофициальный клиент YouTube. Ваша главная, подписки и «Смотреть позже» (вход выполняется в самой машине), поиск, каналы и главы; звук идёт через медиаплеер машины, картинка по умолчанию показывается на стоянке. Нужен сервис drivetube-d. После первой установки перезагрузите ГУ (удерживайте кнопку громкости около 30 секунд).",
+      "version": "0.4.3",
+      "artifact": {
+        "name": "drivetube@0.4.3.tgz",
+        "size": 1691820,
+        "sha256": "5d46946e7ab67f2ef4e740ec96069c2e09aa64643e8ab1bafa09dde064cb2af7",
+        "url": "https://api.mgunlock.pro/apps/drivetube/drivetube@0.4.3.tgz"
+      },
+      "requires": {
+        "drivetube-d": "0.4.3",
+        "mgu-render": "0.6.11",
+        "mgu-inputgate": "1.0.0"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "icon": "https://mgunlock.pro/apps/drivetube/drivetube.png",
+      "iconSha256": "86f4bdc3017e24ef3ffa529cf31adf0035d75b7baea10e27843acc099eddbfc4",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "drivetube-d",
+      "kind": "tool",
+      "title": "Сервис DriveTube",
+      "description": "Сервис DriveTube в машине: yt-dlp (из официального релиза, работает в mgu-python) загружает видео от собственного интернет-пользователя сервиса через MGUnlock.pro Сеть (mgunlock-pro); поиск, ленты и миниатюры — прямо в машине (jap-node22); звук — через медиаплеер BMW, картинку декодирует ytdec в видеослой mgu-render; вход в аккаунт как на телевизоре; управляется приложением DriveTube.",
+      "version": "0.4.3",
+      "artifact": {
+        "name": "drivetube-d@0.4.3.tgz",
+        "size": 8823347,
+        "sha256": "77d25921e0d392a16e4e82ac7f58cf6f13b29a516767d9d41bd06b2702965161",
+        "url": "https://api.mgunlock.pro/apps/drivetube/drivetube-d@0.4.3.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0",
+        "mgu-python": "1.0.2",
+        "jap-node22": "22.23.4",
+        "mgu-render": "0.6.11",
+        "mgunlock-pro": "0.1.0"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "mgunlock-pro",
+      "kind": "tool",
+      "title": "MGUnlock.pro Сеть",
+      "description": "Доступ машины к интернет-адресам, которые разрешил владелец (YouTube для DriveTube, GitHub для MGU-Store и другие), через сервер mgunlock.pro: прокси на 127.0.0.1:18765, через который проходит только подтверждённая машина (её собственный секрет, подтверждение в Telegram-боте). Пока машина подтверждена, сервис сам включает этот прокси в MGU-Store. Приложение показывает состояние и код для подтверждения.",
+      "version": "0.2.2",
+      "artifact": {
+        "name": "mgunlock-pro@0.2.2.tgz",
+        "size": 534750,
+        "sha256": "d8c796032194b180885ef7731b2e1ad7f5401736418ed30e2eb9bd74ace4c6e4",
+        "url": "https://api.mgunlock.pro/apps/mgunlock-pro/mgunlock-pro@0.2.2.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0",
+        "jap-node22": "22.23.4"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "sourceTitle": "I-Step"
+    }
+  ]
 }
