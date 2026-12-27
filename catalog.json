@@ -24,6 +24,10 @@
       "releases": true
     },
     {
+      "repo": "loenne007/idrive-enginesound",
+      "releases": true
+    },
+    {
       "repo": "NamelsMissing/mgu-apps",
       "branch": "main",
       "include": [
