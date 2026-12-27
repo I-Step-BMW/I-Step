@@ -111,47 +111,43 @@
       "id": "mgu-browser-engine",
       "kind": "tool",
       "version": "0.1.0",
-      "title": "Chromium engine",
-      "texts": {
-        "ru": {
-          "title": "Движок Chromium"
-        }
-      },
+      "title": "Движок Chromium для MGU",
       "mguHmi": [
         "ID7"
       ],
+      "artifact": {
+        "name": "mgu-browser-engine@0.1.0.tgz",
+        "size": 181048639,
+        "sha256": "0b6a73c964354214262d01f2d9bec2d0ab253cac8d27de04708912e804ef0874",
+        "url": "https://github.com/pllanaio/mgu-browser/releases/download/v0.10.0/mgu-browser-engine%400.1.0.tgz"
+      },
       "requires": {
         "mgu-deploy": "0.7.17"
       },
-      "optional": true,
-      "artifact": {
-        "name": "mgu-browser-engine@0.1.0.tgz",
-        "url": "https://github.com/pllanaio/mgu-browser/releases/download/v0.10.0/mgu-browser-engine%400.1.0.tgz",
-        "sha256": "0b6a73c964354214262d01f2d9bec2d0ab253cac8d27de04708912e804ef0874",
-        "size": 181048639
-      },
+      "uninstallable": true,
+      "author": "pllanaio / Chromium contributors",
+      "description": "Отдельный движок Chromium. Загрузка ~181 МБ; перед установкой автор рекомендует не менее 2 ГиБ свободного места. DRM-модуль Widevine не входит.",
       "sourceTitle": "I-Step"
     },
     {
       "id": "jap-node22",
       "kind": "tool",
-      "version": "22.23.4",
       "title": "Node.js 22",
-      "texts": {
-        "ru": {
-          "title": "Node.js 22"
-        }
+      "description": "Node.js 22 LTS for the background services of Moonride and RideTube (BMW's apps keep the system Node 8)",
+      "requires": {
+        "mgu-deploy": "0.7.0"
       },
+      "uninstallable": true,
       "mguHmi": [
         "ID7"
       ],
-      "requires": {},
       "optional": true,
+      "version": "22.23.4",
       "artifact": {
         "name": "jap-node22@22.23.4.tgz",
-        "url": "https://github.com/waliworld/iDrive8-RideTube/releases/download/stable-1/jap-node22@22.23.4.tgz",
-        "sha256": "96e78d2f70c8febbd415ec758e227616b585134a02d50132b6a74499e44ac50a",
-        "size": 50538736
+        "size": 49203293,
+        "sha256": "c62a8e2a3803b858b4d1020cb19746c8bd9ae8b753145f80c5adf7d781692743",
+        "url": "https://github.com/JustAnotherPU/ridetube/releases/download/catalog/jap-node22@22.23.4.tgz"
       },
       "sourceTitle": "I-Step"
     },
@@ -522,28 +518,25 @@
     {
       "id": "jap-ridetube-d",
       "kind": "tool",
-      "title": "Общая служба видео",
-      "version": "0.4.7",
-      "description": "Актуальная единая служба RideTube, VK Видео и RUTUBE. Изолированные аккаунты, общая маршрутизация и воспроизведение. Не устанавливайте параллельно старые одноимённые службы из других форков.",
+      "title": "RideTube service",
+      "description": "The car side of RideTube, an unofficial client for YouTube: yt-dlp (from its official release, run in mgu-python) fetches as the daemon's own internet uid; search, feeds and thumbnails on the car (jap-node22); audio through the BMW MediaPlayer, video decoded by ytdec into the mgu-render video layer; TV device sign-in; controlled by the RideTube app over /run/jap-ridetube-d/ctl.sock",
+      "version": "0.5.16",
+      "artifact": {
+        "name": "jap-ridetube-d@0.5.16.tgz",
+        "size": 8922952,
+        "sha256": "2a6e5dbdab78dc7fb139616ae32a13e528e07e0beb3b02b28e82c09f1f5ef3b2",
+        "url": "https://github.com/JustAnotherPU/ridetube/releases/download/catalog/jap-ridetube-d@0.5.16.tgz"
+      },
       "requires": {
-        "mgu-deploy": "0.7.11",
+        "mgu-deploy": "0.7.0",
         "mgu-python": "1.0.2",
         "jap-node22": "22.23.4",
-        "mgu-render": "0.6.11",
-        "mgu-uplink": "0.7.3",
-        "cluster-render": "0.4.0"
-      },
-      "artifact": {
-        "name": "jap-ridetube-d@0.4.7.tgz",
-        "size": 10695578,
-        "sha256": "298ffc2a0aedff378509a2e449af7de5d72d70b645018a023d8cb760ebd77c97",
-        "url": "https://github.com/istt1899/x3/releases/download/media-preview-0.4.7/jap-ridetube-d@0.4.7.tgz"
+        "mgu-render": "0.6.11"
       },
       "uninstallable": true,
       "mguHmi": [
         "ID7"
       ],
-      "author": "istt1899 / JustAnotherPU",
       "sourceTitle": "I-Step"
     },
     {
@@ -713,200 +706,2614 @@
     },
     {
       "id": "aurelm_apex_chase",
-      "kind": "app",
-      "version": "1.0.0",
       "title": "Apex Chase",
       "description": "A maze chase in a city at night, drawn by the GPU renderer at 60 fps: the M car collects the fuel drops while four electric cars hunt it; a NITRO can drains their batteries. iDrive controller or swipes. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_apex_chase@1.0.0.tgz",
-        "size": 570128,
-        "sha256": "21c78f14db74f9e08210862fa16d100e9af010244933c769bb9083764267c02b",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_apex_chase@1.0.0.tgz"
+      "version": "1.0.0",
+      "vendor": "custom",
+      "loggingId": "OA9A",
+      "iconGlyph": "chase",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Apex Chase",
+          "buttons": [
+            [
+              "BTN_PLAY",
+              "Start"
+            ],
+            [
+              "BTN_UP",
+              "Up"
+            ],
+            [
+              "BTN_DOWN",
+              "Down"
+            ],
+            [
+              "BTN_LEFT",
+              "Left"
+            ],
+            [
+              "BTN_RIGHT",
+              "Right"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "difficulty",
+          "label": "Difficulty",
+          "type": "choice",
+          "default": "normal",
+          "options": [
+            [
+              "easy",
+              "Easy"
+            ],
+            [
+              "normal",
+              "Normal"
+            ],
+            [
+              "hard",
+              "Hard"
+            ]
+          ]
+        },
+        {
+          "key": "paint",
+          "label": "Your car's paint",
+          "type": "choice",
+          "default": "white",
+          "options": [
+            [
+              "white",
+              "White"
+            ],
+            [
+              "blue",
+              "Blue"
+            ],
+            [
+              "green",
+              "Green"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "yellow",
+              "Yellow"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_apex_chase",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_blackjack",
-      "kind": "app",
-      "version": "1.0.1",
       "title": "Blackjack",
       "description": "Casino blackjack for play credits, drawn by the GPU renderer at 60 fps: a felt table with a leather rail, cards dealt from the shoe, chips, six decks, 3 to 2, double, split, insurance, a strategy hint, statistics. iDrive controller or touch. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_blackjack@1.0.1.tgz",
-        "size": 573880,
-        "sha256": "128e7261e22a43d3d441c998a694a3891cc171cec16d20aa1740bcfd5b6c6fd5",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_blackjack@1.0.1.tgz"
+      "version": "1.0.1",
+      "vendor": "custom",
+      "loggingId": "OA9B",
+      "iconGlyph": "cards",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Blackjack",
+          "buttons": [
+            [
+              "BTN_MAIN",
+              "Deal"
+            ],
+            [
+              "BTN_STAND",
+              "Stats"
+            ],
+            [
+              "BTN_DOUBLE",
+              "Double"
+            ],
+            [
+              "BTN_SPLIT",
+              "Split"
+            ],
+            [
+              "BTN_BET",
+              "Bet +"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "felt",
+          "label": "Table felt",
+          "type": "choice",
+          "default": "green",
+          "options": [
+            [
+              "green",
+              "Green"
+            ],
+            [
+              "blue",
+              "Blue"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "black",
+              "Black"
+            ]
+          ]
+        },
+        {
+          "key": "cardBack",
+          "label": "Card backs",
+          "type": "choice",
+          "default": "m",
+          "options": [
+            [
+              "m",
+              "M Tricolour"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "blue",
+              "Blue"
+            ]
+          ]
+        },
+        {
+          "key": "dealSpeed",
+          "label": "Dealing speed",
+          "type": "choice",
+          "default": "normal",
+          "options": [
+            [
+              "normal",
+              "Normal"
+            ],
+            [
+              "fast",
+              "Fast"
+            ]
+          ]
+        },
+        {
+          "key": "hints",
+          "label": "Strategy hint",
+          "type": "choice",
+          "default": "on",
+          "options": [
+            [
+              "on",
+              "On"
+            ],
+            [
+              "off",
+              "Off"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_blackjack",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_lap_record",
-      "kind": "app",
-      "version": "1.0.0",
       "title": "Lap Record",
       "description": "Time trial on a circuit seen from above, the camera on the car: the knob is the steering wheel, lap after lap against your best and its ghost, the gap live, sectors in purple, green and yellow. Two circuits, kerbs, gravel, tyre walls, grandstands, tyre smoke and marks. GPU renderer. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_lap_record@1.0.0.tgz",
-        "size": 574607,
-        "sha256": "f3923efc0a55b9b08a1feb34ff8583de2a320d64a6472e26ce6e37539bef0b31",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_lap_record@1.0.0.tgz"
+      "version": "1.0.0",
+      "vendor": "custom",
+      "loggingId": "OA9C",
+      "iconGlyph": "lap",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Lap Record",
+          "buttons": [
+            [
+              "BTN_PLAY",
+              "Start"
+            ],
+            [
+              "BTN_LEFT",
+              "Left"
+            ],
+            [
+              "BTN_RIGHT",
+              "Right"
+            ],
+            [
+              "BTN_BRAKE",
+              "Brake"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "circuit",
+          "label": "Circuit",
+          "type": "choice",
+          "default": "riverside",
+          "options": [
+            [
+              "riverside",
+              "Riverside GP (2.1 km, fast)"
+            ],
+            [
+              "hillside",
+              "Hillside Ring (2.1 km, twisty)"
+            ]
+          ]
+        },
+        {
+          "key": "throttle",
+          "label": "Throttle",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "Automatic (press: brake)"
+            ],
+            [
+              "manual",
+              "Manual (press: throttle, push down: brake)"
+            ]
+          ]
+        },
+        {
+          "key": "paint",
+          "label": "Paint",
+          "type": "choice",
+          "default": "blue",
+          "options": [
+            [
+              "blue",
+              "Blue"
+            ],
+            [
+              "white",
+              "White"
+            ],
+            [
+              "black",
+              "Black"
+            ],
+            [
+              "grey",
+              "Grey"
+            ],
+            [
+              "green",
+              "Green"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "yellow",
+              "Yellow"
+            ]
+          ]
+        },
+        {
+          "key": "ghost",
+          "label": "Ghost of the best lap",
+          "type": "choice",
+          "default": "on",
+          "options": [
+            [
+              "on",
+              "On"
+            ],
+            [
+              "off",
+              "Off"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_lap_record",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_lucky_sevens",
-      "kind": "app",
-      "version": "1.1.0",
       "title": "Lucky Sevens",
       "description": "A five reel slot machine for play credits, drawn by the GPU renderer at 60 fps: glossy symbols, reels that bounce to a stop, ten paylines, WILD, free spins, a progressive jackpot, statistics. iDrive controller or touch. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_lucky_sevens@1.1.0.tgz",
-        "size": 573862,
-        "sha256": "e5ab4ccce1f2f9159eaba91c251caa3c2485b4daf08ee812517000303557708a",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_lucky_sevens@1.1.0.tgz"
+      "version": "1.1.0",
+      "vendor": "custom",
+      "loggingId": "OA9L",
+      "iconGlyph": "seven",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Lucky Sevens",
+          "buttons": [
+            [
+              "BTN_SPIN",
+              "Spin"
+            ],
+            [
+              "BTN_BET",
+              "Bet +"
+            ],
+            [
+              "BTN_AUTO",
+              "Auto"
+            ],
+            [
+              "BTN_STATS",
+              "Stats"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "cabinet",
+          "label": "Cabinet colour",
+          "type": "choice",
+          "default": "ruby",
+          "options": [
+            [
+              "ruby",
+              "Ruby"
+            ],
+            [
+              "sapphire",
+              "Sapphire"
+            ],
+            [
+              "emerald",
+              "Emerald"
+            ],
+            [
+              "onyx",
+              "Onyx"
+            ]
+          ]
+        },
+        {
+          "key": "reelSpeed",
+          "label": "Reel speed",
+          "type": "choice",
+          "default": "normal",
+          "options": [
+            [
+              "normal",
+              "Normal"
+            ],
+            [
+              "fast",
+              "Fast"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_lucky_sevens",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_pinball",
-      "kind": "app",
-      "version": "1.0.1",
       "title": "M Pinball",
       "description": "A pinball table on the circuit: wheels for bumpers, the CHICANE ramp, the PIT LANE, the M-POWER targets and SAFETY CAR MULTIBALL, seen in perspective with real ball physics; drawn by the GPU renderer at 60 fps. Flippers on the controller or a finger on each half of the table. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_pinball@1.0.1.tgz",
-        "size": 577802,
-        "sha256": "3be0eccdcb00e908dc45d4c9597a56a3cd2e3be1a5d35218c2782aba8e50a374",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_pinball@1.0.1.tgz"
+      "version": "1.0.1",
+      "vendor": "custom",
+      "loggingId": "OA9P",
+      "iconGlyph": "pinball",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "M Pinball",
+          "buttons": [
+            [
+              "BTN_PLAY",
+              "Start"
+            ],
+            [
+              "BTN_LEFT",
+              "Left"
+            ],
+            [
+              "BTN_RIGHT",
+              "Right"
+            ],
+            [
+              "BTN_LAUNCH",
+              "Launch"
+            ],
+            [
+              "BTN_NUDGE",
+              "Nudge"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "difficulty",
+          "label": "Difficulty",
+          "type": "choice",
+          "default": "normal",
+          "options": [
+            [
+              "easy",
+              "Easy (slower ball, long ball save)"
+            ],
+            [
+              "normal",
+              "Normal"
+            ],
+            [
+              "hard",
+              "Hard (faster ball, short ball save)"
+            ]
+          ]
+        },
+        {
+          "key": "balls",
+          "label": "Balls per game",
+          "type": "choice",
+          "default": "3",
+          "options": [
+            [
+              "3",
+              "3"
+            ],
+            [
+              "5",
+              "5"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_pinball",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_pit_wall",
-      "kind": "app",
-      "version": "1.0.0",
       "title": "Pit Wall",
       "description": "Break the advertising panels off the pit wall: a night race scene drawn by the GPU renderer at 60 fps, the ball on an M front wing, start lights, combos and power-ups. iDrive controller or touch. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_pit_wall@1.0.0.tgz",
-        "size": 565262,
-        "sha256": "63053576847bc45d1a76a43d77cc11cf33a7d1d4f64307eb8a48de6bc952de31",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_pit_wall@1.0.0.tgz"
+      "version": "1.0.0",
+      "vendor": "custom",
+      "loggingId": "OA9W",
+      "iconGlyph": "wall",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Pit Wall",
+          "buttons": [
+            [
+              "BTN_PLAY",
+              "Start"
+            ],
+            [
+              "BTN_LEFT",
+              "Left"
+            ],
+            [
+              "BTN_RIGHT",
+              "Right"
+            ],
+            [
+              "BTN_LAUNCH",
+              "Launch"
+            ],
+            [
+              "BTN_NEW",
+              "New Game"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "speed",
+          "label": "Ball speed",
+          "type": "choice",
+          "default": "normal",
+          "options": [
+            [
+              "relaxed",
+              "Relaxed"
+            ],
+            [
+              "normal",
+              "Normal"
+            ],
+            [
+              "fast",
+              "Fast"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_pit_wall",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_ridge_duel",
-      "kind": "app",
-      "version": "1.0.1",
       "title": "Ridge Duel",
       "description": "Two armed cars on hills at dusk, a turn each: aim with the knob, hold for power, fire. Ground that shells bite into, wind, four kinds of shell, a rival aimed by the game. Your car: a sport sedan (agile) or a performance SUV (armoured), in your colour. GPU renderer. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_ridge_duel@1.0.1.tgz",
-        "size": 577789,
-        "sha256": "2c6d8790aa914dd935f0d96035a2616b0317473d87f4797e591d1004a548bcc9",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_ridge_duel@1.0.1.tgz"
+      "version": "1.0.1",
+      "vendor": "custom",
+      "loggingId": "OA9R",
+      "iconGlyph": "duel",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Ridge Duel",
+          "buttons": [
+            [
+              "BTN_PLAY",
+              "Start"
+            ],
+            [
+              "BTN_UP",
+              "Aim up"
+            ],
+            [
+              "BTN_DOWN",
+              "Aim down"
+            ],
+            [
+              "BTN_POWER",
+              "Power"
+            ],
+            [
+              "BTN_FIRE",
+              "Fire"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "car",
+          "label": "Your car",
+          "type": "choice",
+          "default": "sedan",
+          "options": [
+            [
+              "sedan",
+              "Sport sedan (agile)"
+            ],
+            [
+              "suv",
+              "Performance SUV (armoured)"
+            ]
+          ]
+        },
+        {
+          "key": "paint",
+          "label": "Paint",
+          "type": "choice",
+          "default": "blue",
+          "options": [
+            [
+              "blue",
+              "Blue"
+            ],
+            [
+              "white",
+              "White"
+            ],
+            [
+              "black",
+              "Black"
+            ],
+            [
+              "grey",
+              "Grey"
+            ],
+            [
+              "green",
+              "Green"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "yellow",
+              "Yellow"
+            ]
+          ]
+        },
+        {
+          "key": "difficulty",
+          "label": "Difficulty",
+          "type": "choice",
+          "default": "normal",
+          "options": [
+            [
+              "easy",
+              "Easy"
+            ],
+            [
+              "normal",
+              "Normal"
+            ],
+            [
+              "hard",
+              "Hard"
+            ]
+          ]
+        },
+        {
+          "key": "aimGuide",
+          "label": "Aim guide",
+          "type": "choice",
+          "default": "on",
+          "options": [
+            [
+              "on",
+              "On"
+            ],
+            [
+              "off",
+              "Off"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_ridge_duel",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_snake",
-      "kind": "app",
-      "version": "1.0.0",
       "title": "Snake",
       "description": "Snake on the central display, drawn by the GPU renderer at 60 fps: steer with the iDrive controller (push or turn) or swipe on the screen. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_snake@1.0.0.tgz",
-        "size": 557582,
-        "sha256": "bc2e4a76023e0b2a778e722d69aed4ad90a9b7eb21324d624f13fd54ef61c014",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_snake@1.0.0.tgz"
+      "version": "1.0.0",
+      "vendor": "custom",
+      "loggingId": "OA9S",
+      "iconGlyph": "snake",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Snake",
+          "buttons": [
+            [
+              "BTN_PLAY",
+              "Start"
+            ],
+            [
+              "BTN_LEFT",
+              "Turn Left"
+            ],
+            [
+              "BTN_RIGHT",
+              "Turn Right"
+            ],
+            [
+              "BTN_NEW",
+              "New Game"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "normal",
+          "options": [
+            [
+              "slow",
+              "Slow"
+            ],
+            [
+              "normal",
+              "Normal"
+            ],
+            [
+              "fast",
+              "Fast"
+            ]
+          ]
+        },
+        {
+          "key": "walls",
+          "label": "Edges",
+          "type": "choice",
+          "default": "wrap",
+          "options": [
+            [
+              "wrap",
+              "Wrap around"
+            ],
+            [
+              "solid",
+              "Solid walls"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_snake",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_solitaire",
-      "kind": "app",
-      "version": "1.0.0",
       "title": "Solitaire",
       "description": "Klondike solitaire drawn by the GPU renderer at 60 fps: a felt card table, cards that fly, flip and bounce home. Tap or press for the best move, drag cards, draw one or three, undo, hint, auto finish, statistics. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_solitaire@1.0.0.tgz",
-        "size": 570552,
-        "sha256": "742ed7f80b4169341a68675aa226b445398f24898f39906f53e6358aae980c3e",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_solitaire@1.0.0.tgz"
+      "version": "1.0.0",
+      "vendor": "custom",
+      "loggingId": "OA9K",
+      "iconGlyph": "solitaire",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Solitaire",
+          "buttons": [
+            [
+              "BTN_NEXT",
+              "Next pile"
+            ],
+            [
+              "BTN_MOVE",
+              "Move"
+            ],
+            [
+              "BTN_DRAW",
+              "Draw"
+            ],
+            [
+              "BTN_UNDO",
+              "Undo"
+            ],
+            [
+              "BTN_NEW",
+              "New game"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "draw",
+          "label": "Draw",
+          "type": "choice",
+          "default": "1",
+          "options": [
+            [
+              "1",
+              "One card"
+            ],
+            [
+              "3",
+              "Three cards"
+            ]
+          ]
+        },
+        {
+          "key": "felt",
+          "label": "Table felt",
+          "type": "choice",
+          "default": "green",
+          "options": [
+            [
+              "green",
+              "Green"
+            ],
+            [
+              "blue",
+              "Blue"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "black",
+              "Black"
+            ]
+          ]
+        },
+        {
+          "key": "cardBack",
+          "label": "Card backs",
+          "type": "choice",
+          "default": "m",
+          "options": [
+            [
+              "m",
+              "M Tricolour"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "blue",
+              "Blue"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_solitaire",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_street_siege",
-      "kind": "app",
-      "version": "1.1.0",
       "title": "Street Siege",
       "description": "Defend the M garage: cars storm the town by night and the M car stops them with its roof cannon. Five districts in turn (the yard, the docks, the warehouses, the parking, the scrapyard) laid out as mazes with wide streets: tyres, containers, warehouses, fences, pallets, wrecks, water, oil; power-ups; drawn by the GPU renderer at 60 fps. Parked only.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "artifact": {
-        "name": "aurelm_street_siege@1.1.0.tgz",
-        "size": 576692,
-        "sha256": "2963f545b959e9d009a68bb19edcf0ae0fce5b53cff3768f1341f4911d6fc49e",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_street_siege@1.1.0.tgz"
+      "version": "1.1.0",
+      "vendor": "custom",
+      "loggingId": "OA9G",
+      "iconGlyph": "siege",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
       },
-      "uninstallable": true,
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Street Siege",
+          "buttons": [
+            [
+              "BTN_PLAY",
+              "Start"
+            ],
+            [
+              "BTN_UP",
+              "Up"
+            ],
+            [
+              "BTN_DOWN",
+              "Down"
+            ],
+            [
+              "BTN_LEFT",
+              "Left"
+            ],
+            [
+              "BTN_RIGHT",
+              "Right"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "difficulty",
+          "label": "Difficulty",
+          "type": "choice",
+          "default": "normal",
+          "options": [
+            [
+              "easy",
+              "Easy"
+            ],
+            [
+              "normal",
+              "Normal"
+            ],
+            [
+              "hard",
+              "Hard"
+            ]
+          ]
+        },
+        {
+          "key": "autoFire",
+          "label": "Automatic fire",
+          "type": "choice",
+          "default": "on",
+          "options": [
+            [
+              "on",
+              "On"
+            ],
+            [
+              "off",
+              "Off"
+            ]
+          ]
+        },
+        {
+          "key": "paint",
+          "label": "Your car's paint",
+          "type": "choice",
+          "default": "white",
+          "options": [
+            [
+              "white",
+              "White"
+            ],
+            [
+              "blue",
+              "Blue"
+            ],
+            [
+              "green",
+              "Green"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "yellow",
+              "Yellow"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_street_siege",
       "sourceTitle": "I-Step"
     },
     {
       "id": "aurelm_track_defender",
-      "kind": "app",
-      "version": "1.0.0",
       "title": "Track Defender",
       "description": "Arcade shooter on the central display, drawn by the GPU renderer at 60 fps: drones attack the track in waves, the M car shoots them down. iDrive controller or touch. Parked only.",
+      "version": "1.0.0",
+      "vendor": "custom",
+      "loggingId": "OA9T",
+      "iconGlyph": "drone",
+      "signals": {
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
+      },
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Track Defender",
+          "buttons": [
+            [
+              "BTN_PLAY",
+              "Start"
+            ],
+            [
+              "BTN_LEFT",
+              "Left"
+            ],
+            [
+              "BTN_RIGHT",
+              "Right"
+            ],
+            [
+              "BTN_PULSE",
+              "Pulse"
+            ],
+            [
+              "BTN_NEW",
+              "New Game"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "difficulty",
+          "label": "Difficulty",
+          "type": "choice",
+          "default": "normal",
+          "options": [
+            [
+              "easy",
+              "Easy"
+            ],
+            [
+              "normal",
+              "Normal"
+            ],
+            [
+              "hard",
+              "Hard"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "aurelmarius/bmw-games",
+      "ref": "main",
+      "appPath": "apps/aurelm_track_defender",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "aurelm_speed_camera_warning",
+      "kind": "app",
+      "path": "third_party/andrug05-speedcam/app",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "node": "tools/prebuilt_package.js",
+        "args": [
+          "{dir}"
+        ],
+        "output": "{dir}/{id}@{version}.tgz",
+        "shared": [
+          "tools/prebuilt_package.js"
+        ]
+      },
+      "requires": {
+        "idrive7-renderd": "2.1.20",
+        "mgu-inputgate": "1.3.0",
+        "bmwcaminfo-voice": "0.1.64",
+        "speedcam-cluster": "0.1.1",
+        "cluster-render": "0.5.7",
+        "mgu-uplink": "0.7.11",
+        "mgu-updater": "0.8.40"
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "bmwcaminfo-voice",
+      "title": "bmwcaminfo voice",
+      "version": "0.1.64",
+      "kind": "tool",
       "mguHmi": [
         "ID7"
       ],
       "artifact": {
-        "name": "aurelm_track_defender@1.0.0.tgz",
-        "size": 564807,
-        "sha256": "14f972b3cd7e41e0addff451164226b90cf25ff69f27a71d63b2449018dec378",
-        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_track_defender@1.0.0.tgz"
+        "name": "bmwcaminfo-voice@0.1.64.tgz",
+        "url": "https://github.com/skalitov-bit/bmwcaminfo/releases/download/aurelm_speed_camera_warning%400.9.145/bmwcaminfo-voice%400.1.64.tgz",
+        "size": 29940121
       },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "speedcam-cluster",
+      "title": "speedcam cluster",
+      "version": "0.1.1",
+      "kind": "tool",
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "speedcam-cluster@0.1.1.tgz",
+        "url": "https://github.com/skalitov-bit/bmwcaminfo/releases/download/aurelm_speed_camera_warning%400.9.131/speedcam-cluster%400.1.1.tgz",
+        "size": 4118
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "speedcam-slot-test",
+      "title": "speedcam slot test",
+      "version": "1.0.0",
+      "kind": "tool",
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "speedcam-slot-test@1.0.0.tgz",
+        "url": "https://github.com/skalitov-bit/bmwcaminfo/releases/download/speedcam_slot_tester%401.0.0/speedcam-slot-test%401.0.0.tgz",
+        "size": 21588
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "speedcam_slot_tester",
+      "title": "slot tester",
+      "version": "1.0.0",
+      "kind": "app",
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "speedcam_slot_tester@1.0.0.mgu",
+        "url": "https://github.com/skalitov-bit/bmwcaminfo/releases/download/speedcam_slot_tester%401.0.0/speedcam_slot_tester%401.0.0.mgu",
+        "size": 678492
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "speedcam_logo_lab",
+      "title": "logo lab",
+      "version": "0.1.9",
+      "kind": "app",
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "speedcam_logo_lab@0.1.9.mgu",
+        "url": "https://github.com/skalitov-bit/bmwcaminfo/releases/download/speedcam_logo_lab%400.1.9/speedcam_logo_lab%400.1.9.mgu",
+        "size": 1660912
+      },
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "p96_activesound",
+      "title": "Active Sound",
+      "description": "The sound of another engine through your car's speakers, made live from your engine's own speed and torque: eight engines to choose from, over your music. Off until you switch it on, quiet for calls, reverse and the car's voice. Nothing is written to the car. New, not tried in a car yet: beeps the car makes by itself while you drive forward do not lower it",
+      "version": "0.0.6",
+      "draft": true,
+      "vendor": "custom",
+      "loggingId": "PGA1",
+      "iconGlyph": "speaker",
+      "autostart": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "p96-renderd": "0.3.16",
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.3.1",
+        "p96-sound": "0.1.1"
+      },
+      "buttons": true,
+      "signals": {
+        "org.genivi.am.commandinterface.CommandControl": {
+          "_optional": "the engine sound (route.js): our audio source over the music while it plays, and what else plays, to be quiet for it",
+          "_instances": "1",
+          "_methods": [
+            "getListMainConnections",
+            "getListMainSources",
+            "connect",
+            "disconnect"
+          ]
+        },
+        "de.bmw.infotainment.vehicle.CDS": {
+          "_optional": "the engine speed, which the sound follows",
+          "statusEngineSpeed2": "rs"
+        },
+        "de.bmw.infotainment.drivingexcitement.FES": {
+          "_optional": "the engine's torque, for the load; the drive mode: it can change the ambient light's colour",
+          "statusActualValueTorque2": "rs",
+          "statusFESVehicleDynamicSwitchHMI": "rs"
+        },
+        "de.bmw.infotainment.misc.ComfortFunctionIuK": {
+          "_optional": "the ambient light's colour, for the accent colour",
+          "statusAmbientLightInteriorColour": "rs"
+        },
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "_optional": "speed: the end of parking, and the test run only while the car stands",
+          "statusCarSpeed2": "rs"
+        },
+        "de.bmw.infrastructure.VehicleInformation": {
+          "_optional": "the gear: quiet in reverse",
+          "statusGearboxDrive": "s"
+        },
+        "de.bmw.infotainment.connectivity.telephony.ConnectivityAggregator": {
+          "_optional": "no engine sound during a phone call",
+          "aggregatedCallState": "rs"
+        },
+        "de.bmw.infotainment.vehicle.Vehicle": {
+          "_optional": "the car's day or night, for the Sunrise / sunset theme; 12 or 24 hours, for the times",
+          "statusDayNightChangeOver": "rs",
+          "statusNewCurrentUnitsStatusExt": "rs"
+        },
+        "de.bmw.infrastructure.VehicleCondition": {
+          "_optional": "the ignition on, for on and off by a held wheel key; the car parked and left: nothing is asked of it, so it can sleep",
+          "VehicleCondition": "s",
+          "vehicleConditionNoCrc": "s"
+        },
+        "com.harman.infotainment.systemfunctions.tasu.tasu.InternalTasu": {
+          "_optional": "the wheel's keys, read only, for on and off by a held key; nothing is read while that setting is off",
+          "_instances": "SystemFunctionsInternalTasuInst1",
+          "_methods": [
+            "sendTasuRequest"
+          ],
+          "_broadcasts": [
+            "sendTasuResponse"
+          ]
+        },
+        "de.bmw.infotainment.KombiIF": {
+          "_optional": "the time the cluster shows (Time zone, Auto)",
+          "statusShowTimeDate": "rs"
+        }
+      },
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "embed": "full",
+          "settings": true,
+          "title": "Active Sound",
+          "buttons": [
+            [
+              "BTN_PAGE",
+              "Next page"
+            ],
+            [
+              "BTN_PREV",
+              "Previous page"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "aliases": {
+            "garage": "auto"
+          },
+          "options": [
+            [
+              "auto",
+              "Garage GPU"
+            ],
+            [
+              "store",
+              "Store GPU"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        },
+        {
+          "key": "fps",
+          "label": "Frame rate",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "Auto"
+            ],
+            [
+              15,
+              "15"
+            ],
+            [
+              30,
+              "30"
+            ],
+            [
+              60,
+              "60 fps"
+            ]
+          ]
+        },
+        {
+          "key": "followAmbient",
+          "label": "Follow ambient lighting",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "demo",
+          "label": "Demo data",
+          "type": "choice",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "Off"
+            ],
+            [
+              "on",
+              "On"
+            ]
+          ],
+          "aliases": {
+            "auto": "off"
+          }
+        },
+        {
+          "key": "timeZone",
+          "label": "Time zone",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "Auto"
+            ],
+            [
+              "cet",
+              "Central Europe"
+            ],
+            [
+              "wet",
+              "UK, Ireland, Portugal"
+            ],
+            [
+              "eet",
+              "Eastern Europe"
+            ],
+            [
+              "msk",
+              "Moscow, Turkey"
+            ],
+            [
+              "gulf",
+              "Gulf, UTC+4"
+            ],
+            [
+              "india",
+              "India, UTC+5:30"
+            ],
+            [
+              "china",
+              "China, UTC+8"
+            ],
+            [
+              "japan",
+              "Japan, Korea"
+            ],
+            [
+              "useast",
+              "US Eastern"
+            ],
+            [
+              "uscentral",
+              "US Central"
+            ],
+            [
+              "usmountain",
+              "US Mountain"
+            ],
+            [
+              "arizona",
+              "Arizona"
+            ],
+            [
+              "uspacific",
+              "US Pacific"
+            ],
+            [
+              "system",
+              "Head unit"
+            ],
+            [
+              "utc-12",
+              "UTC-12"
+            ],
+            [
+              "utc-11",
+              "UTC-11"
+            ],
+            [
+              "utc-10",
+              "UTC-10"
+            ],
+            [
+              "utc-9",
+              "UTC-9"
+            ],
+            [
+              "utc-8",
+              "UTC-8"
+            ],
+            [
+              "utc-7",
+              "UTC-7"
+            ],
+            [
+              "utc-6",
+              "UTC-6"
+            ],
+            [
+              "utc-5",
+              "UTC-5"
+            ],
+            [
+              "utc-4",
+              "UTC-4"
+            ],
+            [
+              "utc-3",
+              "UTC-3"
+            ],
+            [
+              "utc-2",
+              "UTC-2"
+            ],
+            [
+              "utc-1",
+              "UTC-1"
+            ],
+            [
+              "utc",
+              "UTC"
+            ],
+            [
+              "utc+1",
+              "UTC+1"
+            ],
+            [
+              "utc+2",
+              "UTC+2"
+            ],
+            [
+              "utc+3",
+              "UTC+3"
+            ],
+            [
+              "utc+4",
+              "UTC+4"
+            ],
+            [
+              "utc+5",
+              "UTC+5"
+            ],
+            [
+              "utc+6",
+              "UTC+6"
+            ],
+            [
+              "utc+7",
+              "UTC+7"
+            ],
+            [
+              "utc+8",
+              "UTC+8"
+            ],
+            [
+              "utc+9",
+              "UTC+9"
+            ],
+            [
+              "utc+10",
+              "UTC+10"
+            ],
+            [
+              "utc+11",
+              "UTC+11"
+            ],
+            [
+              "utc+12",
+              "UTC+12"
+            ],
+            [
+              "utc+13",
+              "UTC+13"
+            ],
+            [
+              "utc+14",
+              "UTC+14"
+            ]
+          ]
+        },
+        {
+          "key": "engine",
+          "label": "Engine",
+          "type": "choice",
+          "default": "six",
+          "options": [
+            [
+              "four",
+              "Four"
+            ],
+            [
+              "six",
+              "Straight six"
+            ],
+            [
+              "v8",
+              "V8"
+            ],
+            [
+              "v8sport",
+              "V8 sport"
+            ],
+            [
+              "v10",
+              "V10"
+            ],
+            [
+              "v12",
+              "V12"
+            ],
+            [
+              "five",
+              "Five"
+            ],
+            [
+              "flat",
+              "Flat four"
+            ]
+          ]
+        },
+        {
+          "key": "volume",
+          "label": "Volume",
+          "type": "number",
+          "unit": "%",
+          "default": 40,
+          "min": 0,
+          "max": 100,
+          "step": 5
+        },
+        {
+          "key": "tone",
+          "label": "Tone",
+          "type": "number",
+          "unit": "%",
+          "default": 50,
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        {
+          "key": "crackle",
+          "label": "Crackle",
+          "type": "number",
+          "unit": "%",
+          "default": 30,
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        {
+          "key": "fullNm",
+          "label": "Your engine's full torque",
+          "type": "choice",
+          "default": 400,
+          "options": [
+            [
+              150,
+              "150 Nm"
+            ],
+            [
+              200,
+              "200 Nm"
+            ],
+            [
+              250,
+              "250 Nm"
+            ],
+            [
+              300,
+              "300 Nm"
+            ],
+            [
+              350,
+              "350 Nm"
+            ],
+            [
+              400,
+              "400 Nm"
+            ],
+            [
+              450,
+              "450 Nm"
+            ],
+            [
+              500,
+              "500 Nm"
+            ],
+            [
+              550,
+              "550 Nm"
+            ],
+            [
+              600,
+              "600 Nm"
+            ],
+            [
+              650,
+              "650 Nm"
+            ],
+            [
+              700,
+              "700 Nm"
+            ],
+            [
+              750,
+              "750 Nm"
+            ],
+            [
+              800,
+              "800 Nm"
+            ]
+          ]
+        },
+        {
+          "key": "soundKey",
+          "label": "On and off by a held key",
+          "type": "choice",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "Off"
+            ],
+            [
+              "on",
+              "On"
+            ]
+          ]
+        },
+        {
+          "key": "units",
+          "label": "Units",
+          "type": "choice",
+          "default": "metric",
+          "options": [
+            [
+              "metric",
+              "Metric"
+            ],
+            [
+              "metric_psi",
+              "Metric, psi"
+            ],
+            [
+              "uk",
+              "Mph, °C"
+            ],
+            [
+              "imperial",
+              "Imperial"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "Paget96/Paget96-Garage",
+      "ref": "main",
+      "appPath": "apps/p96_activesound",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "mgu-inputgate",
+      "kind": "tool",
+      "version": "1.2.1",
+      "title": "Controller gate",
+      "description": "Lets the apps have the iDrive controller (tabs, page buttons, settings, Doom); loads into the HMI at the next start (iDrive 7 and iDrive 8)",
+      "mguHmi": [
+        "ID7",
+        "ID8"
+      ],
+      "files": [
+        {
+          "path": "mgu-inputgate.so",
+          "mode": "0755"
+        },
+        {
+          "path": "guard.sh",
+          "mode": "0755"
+        }
+      ],
+      "units": [
+        {
+          "name": "mgu-inputgate-guard.service"
+        },
+        {
+          "name": "mgu-inputgate-check.service"
+        }
+      ],
+      "dropins": [
+        {
+          "unit": "hmi.service",
+          "name": "zz-mgu-inputgate.conf"
+        },
+        {
+          "unit": "hmi8.service",
+          "name": "zz-mgu-inputgate.conf"
+        }
+      ],
+      "enable": [],
+      "recmgr": [],
+      "restart": [],
+      "optional": true,
+      "repo": "Paget96/Paget96-Garage",
+      "ref": "main",
+      "appPath": "renderer/inputgate/tool",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "p96-renderd",
+      "kind": "tool",
+      "version": "0.3.16",
+      "title": "Paget96 Garage renderer",
+      "description": "The GPU renderer of Paget96 Garage. Needed for every Garage app to work well: full screen, touch on every button, smooth 60 fps. Installed with any Garage app. It runs beside the Store's renderer and idrive7-renderd and takes nothing of theirs (its own socket, layers and touch). It also holds the rendered car that every Garage app draws (one copy for all apps).",
+      "mguHmi": [
+        "ID7",
+        "ID8"
+      ],
+      "optional": true,
       "uninstallable": true,
+      "requires": {
+        "mgu-deploy": "0.6.1"
+      },
+      "files": [
+        {
+          "path": "p96-renderd",
+          "mode": "0755"
+        },
+        {
+          "path": "p96-renderd.conf",
+          "mode": "0644"
+        },
+        {
+          "path": "foreground_gate.js",
+          "mode": "0644"
+        },
+        {
+          "path": "p96-renderd-hmi.sh",
+          "mode": "0644"
+        },
+        {
+          "path": "hmi_template.js",
+          "mode": "0644"
+        },
+        {
+          "path": "garage_car.bin",
+          "mode": "0644"
+        },
+        {
+          "path": "garage_cabin.bin",
+          "mode": "0644"
+        },
+        {
+          "path": "garage_drift.bin",
+          "mode": "0644"
+        },
+        {
+          "path": "SOURCE_SHA256",
+          "mode": "0644"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "0644"
+        },
+        {
+          "path": "LICENSE.mgu-renderd",
+          "mode": "0644"
+        },
+        {
+          "path": "NOTICE",
+          "mode": "0644"
+        }
+      ],
+      "units": [
+        {
+          "name": "p96-renderd.service"
+        },
+        {
+          "name": "p96-renderd-hmi.service"
+        }
+      ],
+      "enable": [
+        {
+          "unit": "p96-renderd.service",
+          "target": "oapcontroller.service"
+        },
+        {
+          "unit": "p96-renderd-hmi.service",
+          "target": "hmi.service"
+        }
+      ],
+      "recmgr": [
+        "p96-renderd",
+        "p96-renderd-hmi"
+      ],
+      "restart": [
+        "p96-renderd.service"
+      ],
+      "keepRunning": true,
+      "postInstall": [
+        "p96-renderd-hmi.sh",
+        "--build"
+      ],
+      "repo": "Paget96/Paget96-Garage",
+      "ref": "main",
+      "appPath": "renderer/prebuilt",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "p96-sound",
+      "kind": "tool",
+      "version": "0.1.1",
+      "title": "Paget96 Garage engine sound",
+      "description": "Makes the engine sound of the Garage app Active Sound. Installed with it. Quiet and doing nothing while the app is off.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "optional": true,
+      "uninstallable": true,
+      "requires": {
+        "mgu-deploy": "0.6.1"
+      },
+      "files": [
+        {
+          "path": "p96-sound",
+          "mode": "0755"
+        },
+        {
+          "path": "SOURCE_SHA256",
+          "mode": "0644"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "0644"
+        },
+        {
+          "path": "NOTICE",
+          "mode": "0644"
+        }
+      ],
+      "units": [
+        {
+          "name": "p96-sound.service"
+        }
+      ],
+      "enable": [
+        {
+          "unit": "p96-sound.service",
+          "target": "oapcontroller.service"
+        }
+      ],
+      "recmgr": [
+        "p96-sound"
+      ],
+      "restart": [
+        "p96-sound.service"
+      ],
+      "repo": "Paget96/Paget96-Garage",
+      "ref": "main",
+      "appPath": "sound/prebuilt",
       "sourceTitle": "I-Step"
     },
     {
@@ -1194,38 +3601,6 @@
       "id": "iteriodev_turnview",
       "kind": "app",
       "path": "third_party/iteriodev-turnview/app",
-      "repo": "DarkMuse1/idrive7-apps-ru",
-      "ref": "main",
-      "sourceTitle": "I-Step"
-    },
-    {
-      "id": "aurelm_speed_camera_warning",
-      "kind": "app",
-      "path": "third_party/andrug05-speedcam/app",
-      "manifest": "app.json",
-      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
-      "mguHmi": [
-        "ID7"
-      ],
-      "build": {
-        "node": "tools/prebuilt_package.js",
-        "args": [
-          "{dir}"
-        ],
-        "output": "{dir}/{id}@{version}.tgz",
-        "shared": [
-          "tools/prebuilt_package.js"
-        ]
-      },
-      "requires": {
-        "idrive7-renderd": "2.1.20",
-        "mgu-inputgate": "1.3.0",
-        "bmwcaminfo-voice": "0.1.64",
-        "speedcam-cluster": "0.1.1",
-        "cluster-render": "0.5.7",
-        "mgu-uplink": "0.7.11",
-        "mgu-updater": "0.8.40"
-      },
       "repo": "DarkMuse1/idrive7-apps-ru",
       "ref": "main",
       "sourceTitle": "I-Step"
@@ -1781,6 +4156,531 @@
       "sourceTitle": "I-Step"
     },
     {
+      "id": "lfb_enginesound",
+      "title": "Engine Sound",
+      "description": "A synthesized engine sound (Inline 6, V8, V12, or bass for the car's own diesel) on the car's speakers, following the car's real rpm, gear and load; exclusive or over the music",
+      "version": "1.2.6",
+      "vendor": "loenne007",
+      "license": "MIT",
+      "loggingId": "LFES",
+      "iconGlyph": "engine",
+      "mguHmi": [
+        "ID7"
+      ],
+      "autostart": true,
+      "requires": {
+        "lfb-enginesound": "1.2.3"
+      },
+      "signals": {
+        "de.bmw.infotainment.vehicle.CDS": {
+          "statusEngineSpeed2": "rs"
+        },
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        },
+        "de.bmw.infrastructure.VehicleInformation": {
+          "_optional": "the gear (shift character)",
+          "statusGearboxDrive": "s",
+          "DataPowerTrain2": "s"
+        },
+        "de.bmw.infotainment.drivingexcitement.FES": {
+          "_optional": "engine torque (load) and the driving mode (Sport only)",
+          "statusActualValueTorque2": "rs",
+          "statusFESVehicleDynamicSwitchHMI": "rs"
+        },
+        "org.genivi.am.commandinterface.CommandControl": {
+          "_instances": "1",
+          "_methods": [
+            "connect",
+            "disconnect",
+            "getListMainConnections",
+            "getListMainSources",
+            "getListMainSinks",
+            "getListMainSourceSoundProperties",
+            "getListSourceClasses",
+            "getListSinkClasses",
+            "getListSystemProperties",
+            "getListMainSinkSoundProperties"
+          ]
+        },
+        "org.genivi.am.routinginterface.RoutingControlObserver": {
+          "_instances": "1",
+          "_methods": [
+            "hookSourceAvailablityStatusChange"
+          ]
+        }
+      },
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Engine Sound",
+          "buttons": [
+            [
+              "BTN_TOGGLE",
+              "On / Off"
+            ],
+            [
+              "BTN_ENGINE",
+              "Next sound"
+            ],
+            [
+              "BTN_TEST",
+              "Test sound"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "enabled",
+          "label": "Engine sound",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "engine",
+          "label": "Engine",
+          "type": "choice",
+          "default": "i6",
+          "options": [
+            [
+              "i6",
+              "Inline 6 (B58 / S58 style)"
+            ],
+            [
+              "v8",
+              "V8 cross-plane (M5 style)"
+            ],
+            [
+              "v10",
+              "V10 (high-revving)"
+            ],
+            [
+              "v12",
+              "V12"
+            ]
+          ]
+        },
+        {
+          "key": "soundEngine",
+          "label": "Sound engine",
+          "type": "choice",
+          "default": "simulate",
+          "options": [
+            [
+              "simulate",
+              "Simulate"
+            ],
+            [
+              "enhance",
+              "Enhance"
+            ],
+            [
+              "waveguide",
+              "Waveguide (legacy)"
+            ],
+            [
+              "replica",
+              "Replica (legacy)"
+            ]
+          ],
+          "aliases": {
+            "a": "waveguide",
+            "b": "replica",
+            "c": "simulate",
+            "d": "enhance",
+            "pulse": "simulate",
+            "bass": "enhance"
+          }
+        },
+        {
+          "key": "legacyEngines",
+          "label": "Legacy: all engines, Sound and Audio pages",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "volume",
+          "label": "Volume",
+          "type": "number",
+          "unit": "%",
+          "default": 50,
+          "steps": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+          ],
+          "reset": 1
+        },
+        {
+          "key": "sportOnly",
+          "label": "Only in Sport mode",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "mix",
+          "label": "Play over music (mix)",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "knob",
+          "label": "Volume knob over the music",
+          "type": "choice",
+          "default": "engine",
+          "options": [
+            [
+              "engine",
+              "Engine sound (as the car does it)"
+            ],
+            [
+              "music",
+              "Music (the engine pauses while you turn)"
+            ]
+          ],
+          "reset": 1
+        },
+        {
+          "key": "turbo",
+          "label": "Turbo sound (Inline 6, V8)",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "xOffgas",
+          "label": "Sound: off the gas",
+          "type": "number",
+          "unit": "%",
+          "default": 100,
+          "steps": [
+            0,
+            25,
+            50,
+            75,
+            100,
+            125,
+            150,
+            175,
+            200
+          ],
+          "reset": 1
+        },
+        {
+          "key": "xTurbo",
+          "label": "Sound: turbo",
+          "type": "number",
+          "unit": "%",
+          "default": 100,
+          "steps": [
+            0,
+            25,
+            50,
+            75,
+            100,
+            125,
+            150,
+            175,
+            200
+          ],
+          "reset": 1
+        },
+        {
+          "key": "xBov",
+          "label": "Sound: blow-off",
+          "type": "number",
+          "unit": "%",
+          "default": 100,
+          "steps": [
+            0,
+            25,
+            50,
+            75,
+            100,
+            125,
+            150,
+            175,
+            200
+          ],
+          "reset": 1
+        },
+        {
+          "key": "xPops",
+          "label": "Sound: pops & bangs",
+          "type": "number",
+          "unit": "%",
+          "default": 100,
+          "steps": [
+            0,
+            25,
+            50,
+            75,
+            100,
+            125,
+            150,
+            175,
+            200
+          ],
+          "reset": 1
+        },
+        {
+          "key": "xBass",
+          "label": "Sound: bass",
+          "type": "number",
+          "unit": "%",
+          "default": 100,
+          "steps": [
+            0,
+            25,
+            50,
+            75,
+            100,
+            125,
+            150,
+            175,
+            200
+          ],
+          "reset": 1
+        },
+        {
+          "key": "rpmMap",
+          "label": "Rev range",
+          "type": "choice",
+          "default": "locked",
+          "options": [
+            [
+              "locked",
+              "Locked to the car's engine (recommended)"
+            ],
+            [
+              "scaled",
+              "Stretched to the engine's range"
+            ],
+            [
+              "real",
+              "The car's real rpm"
+            ]
+          ],
+          "reset": 1
+        },
+        {
+          "key": "realRedline",
+          "label": "Car's max rpm",
+          "type": "number",
+          "unit": "rpm",
+          "default": 4800,
+          "steps": [
+            4000,
+            4400,
+            4800,
+            5200,
+            5600,
+            6000,
+            6500,
+            7000
+          ]
+        },
+        {
+          "key": "maxTorque",
+          "label": "Car's max torque",
+          "type": "number",
+          "unit": "Nm",
+          "default": 400,
+          "steps": [
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            600
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        },
+        {
+          "key": "demo",
+          "label": "Demo data",
+          "type": "choice",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "Never"
+            ],
+            [
+              "on",
+              "Always"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "loenne007/idrive-enginesound",
+      "ref": "main",
+      "appPath": "apps/lfb_enginesound",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "lfb-enginesound",
+      "kind": "tool",
+      "version": "1.2.3",
+      "title": "Engine Sound service",
+      "description": "Synthesizes the engine sound live from the car's rpm, gear and load and plays it on the car's speakers through SmartX; the sound engines Simulate and Enhance (and the legacy Waveguide, Replica); driven by the Engine Sound app",
+      "license": "MIT",
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "requires": {
+        "mgu-deploy": "0.7.0"
+      },
+      "files": [
+        {
+          "path": "es-synth-simulate",
+          "mode": "0755"
+        },
+        {
+          "path": "es-synth-enhance",
+          "mode": "0755"
+        },
+        {
+          "path": "es-synth-waveguide",
+          "mode": "0755"
+        },
+        {
+          "path": "es-synth-replica",
+          "mode": "0755"
+        },
+        {
+          "path": "esd.js",
+          "mode": "0644"
+        },
+        {
+          "path": "check.js",
+          "mode": "0644"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "0644"
+        }
+      ],
+      "units": [
+        {
+          "name": "lfb-enginesound.service"
+        }
+      ],
+      "enable": [
+        {
+          "unit": "lfb-enginesound.service",
+          "target": "multi-user.target"
+        }
+      ],
+      "restart": [
+        "lfb-enginesound.service"
+      ],
+      "check": [
+        "check.js"
+      ],
+      "optional": true,
+      "repo": "loenne007/idrive-enginesound",
+      "ref": "main",
+      "appPath": "tool/lfb-enginesound",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "g21_wheelheat",
+      "kind": "app",
+      "title": "Heating Comfort",
+      "version": "0.6.10",
+      "path": "apps/g21_wheelheat",
+      "icon": "https://raw.githubusercontent.com/NamelsMissing/mgu-apps/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.6",
+        "mgu-inputgate": "1.0.0"
+      },
+      "build": {
+        "python": "tools/build_store_app.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz"
+      },
+      "repo": "NamelsMissing/mgu-apps",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
       "id": "vr_xdrive",
       "kind": "app",
       "path": "apps/vr_xdrive",
@@ -1818,6 +4718,254 @@
       },
       "repo": "asloocod/bmw-mgu-apps-public",
       "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "light_show",
+      "title": "Light Show",
+      "description": "Flash the exterior lamps in patterns through the body controller's lamp test functions: emergency patterns (wig-wag and more, on lamps that are normally off while driving) and light shows. A lamp check finds which lamps the car lets the app switch.",
+      "version": "0.5.3",
+      "vendor": "custom",
+      "loggingId": "OA9F",
+      "iconGlyph": "lights",
+      "signals": {
+        "de.bmw.infrastructure.VehicleCondition": {
+          "VehicleCondition": "s"
+        },
+        "com.harman.infotainment.systemfunctions.tasu.tasu.InternalTasu": {
+          "_instances": "SystemFunctionsInternalTasuInst1",
+          "_methods": [
+            "sendTasuRequest"
+          ],
+          "_broadcasts": [
+            "sendTasuResponse"
+          ]
+        },
+        "de.bmw.infotainment.vehicle.Vehicle2": {
+          "statusCarSpeed2": "rs"
+        }
+      },
+      "screens": [
+        {
+          "name": "MAIN",
+          "kind": "canvas",
+          "title": "Light Show",
+          "buttons": [
+            [
+              "BTN_RUN",
+              "Start / stop"
+            ],
+            [
+              "BTN_PATTERN",
+              "Next pattern"
+            ],
+            [
+              "BTN_PAGE",
+              "Next page"
+            ],
+            [
+              "BTN_BACK",
+              "Give lamps back"
+            ],
+            [
+              "BTN_SETTINGS",
+              "Settings"
+            ]
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "key": "pattern",
+          "label": "Pattern",
+          "type": "choice",
+          "default": "wigwag",
+          "options": [
+            [
+              "wigwag",
+              "Wig-wag"
+            ],
+            [
+              "wigwag_fog",
+              "Wig-wag + fogs"
+            ],
+            [
+              "double",
+              "Double flash"
+            ],
+            [
+              "full",
+              "Front and rear"
+            ],
+            [
+              "rear",
+              "Rear only"
+            ],
+            [
+              "corners",
+              "Corner strobe"
+            ],
+            [
+              "chase",
+              "Chase (show)"
+            ],
+            [
+              "sweep",
+              "Sweep (show)"
+            ],
+            [
+              "all",
+              "Everything (show)"
+            ],
+            [
+              "strobe",
+              "Strobe (show)"
+            ],
+            [
+              "sides",
+              "Side to side (turn signals)"
+            ],
+            [
+              "revsides",
+              "Reverse side to side (show)"
+            ],
+            [
+              "blink",
+              "Blink (show)"
+            ],
+            [
+              "hstrobe",
+              "Headlight strobe (show)"
+            ],
+            [
+              "revflash",
+              "Reverse flash (show)"
+            ]
+          ]
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "1",
+          "options": [
+            [
+              "0.5",
+              "Half"
+            ],
+            [
+              "0.75",
+              "Slower"
+            ],
+            [
+              "1",
+              "Normal"
+            ],
+            [
+              "1.5",
+              "Faster"
+            ],
+            [
+              "2",
+              "Double"
+            ]
+          ]
+        },
+        {
+          "key": "parkedOnly",
+          "label": "Only while parked",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "autoStop",
+          "label": "Stop by itself after",
+          "type": "choice",
+          "default": "0",
+          "options": [
+            [
+              "0",
+              "No limit"
+            ],
+            [
+              "1",
+              "1 minute"
+            ],
+            [
+              "5",
+              "5 minutes"
+            ],
+            [
+              "15",
+              "15 minutes"
+            ],
+            [
+              "30",
+              "30 minutes"
+            ]
+          ]
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "type": "choice",
+          "default": "m_tricolour",
+          "options": [
+            [
+              "m_red",
+              "M Red"
+            ],
+            [
+              "m_tricolour",
+              "M Tricolour"
+            ],
+            [
+              "ice",
+              "Ice White"
+            ],
+            [
+              "amber",
+              "Night Amber"
+            ]
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Screen layout",
+          "type": "choice",
+          "default": "full",
+          "options": [
+            [
+              "full",
+              "Full screen"
+            ],
+            [
+              "standard",
+              "Standard"
+            ]
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "type": "choice",
+          "default": "auto",
+          "options": [
+            [
+              "auto",
+              "GPU 60 fps (default)"
+            ],
+            [
+              "software",
+              "Software"
+            ]
+          ]
+        }
+      ],
+      "kind": "app",
+      "repo": "eroobeeroo/idrive7-apps",
+      "ref": "main",
+      "appPath": "apps/light_show",
       "sourceTitle": "I-Step"
     }
   ]
