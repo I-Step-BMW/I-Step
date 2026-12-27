@@ -23,10 +23,14 @@ jobs:
           cat << 'EOF' > build.js
           const fs = require('fs');
 
+          const H = 'https://';
+          const GH_API = H + 'github.com';
+          const GH_RAW = H + 'githubusercontent.com';
+
           const DIRECT_URLS = [
-            { url: 'https://elet.ai' },
-            { url: 'https://mgunlock.pro', include: ['drivetube'] },
-            { url: 'https://githubusercontent.com' }
+            { url: H + 'elet.ai/7' },
+            { url: H + 'mgunlock.pro/apps', include: ['drivetube'] },
+            { url: GH_RAW + 'DarkMuse1/idrive7-apps-ru/main/community-media/catalog.json' }
           ];
 
           const GITHUB_RELEASES = [
@@ -89,6 +93,7 @@ jobs:
                 const data = await fetchJson(src.url);
                 if (Array.isArray(data.components)) {
                   addItems(filterComponents(data.components, src.include));
+                  console.log('OK URL:', src.url);
                 }
               } catch (e) {
                 console.error('Failed URL:', src.url, e.message);
@@ -97,7 +102,7 @@ jobs:
 
             for (const src of GITHUB_RELEASES) {
               try {
-                const releases = await fetchJson(`https://github.com{src.repo}/releases`);
+                const releases = await fetchJson(`${GH_API}${src.repo}/releases`);
                 const comps = [];
                 for (const rel of releases) {
                   if (rel.draft || rel.prerelease) continue;
@@ -108,6 +113,7 @@ jobs:
                   }
                 }
                 addItems(filterComponents(comps, src.include));
+                console.log('OK Releases:', src.repo, comps.length);
               } catch (e) {
                 console.error('Failed Releases:', src.repo, e.message);
               }
@@ -115,32 +121,33 @@ jobs:
 
             for (const src of GITHUB_BRANCHES) {
               try {
-                const repoJson = await fetchJson(`https://githubusercontent.com{src.repo}/${src.branch}/mgu-repo.json`);
+                const repoJson = await fetchJson(`${GH_RAW}${src.repo}/${src.branch}/mgu-repo.json`);
                 const comps = [];
                 for (const entry of (repoJson.apps || [])) {
-                  const path = typeof entry === 'string' ? entry : entry.path;
-                  const appJson = await fetchJson(`https://githubusercontent.com{src.repo}/${src.branch}/${path}/app.json`);
+                  const p = typeof entry === 'string' ? entry : entry.path;
+                  const appJson = await fetchJson(`${GH_RAW}${src.repo}/${src.branch}/${p}/app.json`);
                   comps.push({
                     ...appJson,
                     kind: 'app',
                     repo: src.repo,
                     ref: src.branch,
-                    appPath: path
+                    appPath: p
                   });
                 }
                 for (const entry of (repoJson.native || [])) {
-                  const path = typeof entry === 'string' ? entry : entry.path;
-                  const compJson = await fetchJson(`https://githubusercontent.com{src.repo}/${src.branch}/${path}/component.json`);
+                  const p = typeof entry === 'string' ? entry : entry.path;
+                  const compJson = await fetchJson(`${GH_RAW}${src.repo}/${src.branch}/${p}/component.json`);
                   comps.push({
                     ...compJson,
                     kind: 'tool',
                     optional: true,
                     repo: src.repo,
                     ref: src.branch,
-                    appPath: path
+                    appPath: p
                   });
                 }
                 addItems(filterComponents(comps, src.include));
+                console.log('OK Branch:', src.repo, comps.length);
               } catch (e) {
                 console.error('Failed Branch:', src.repo, e.message);
               }
