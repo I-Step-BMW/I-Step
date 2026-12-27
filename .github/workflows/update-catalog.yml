@@ -22,6 +22,7 @@ jobs:
         run: |
           cat << 'EOF' > build.js
           const fs = require('fs');
+          const crypto = require('crypto');
 
           const H = 'https://';
           const GH_API = H + 'api.github' + '.com/repos/';
@@ -65,6 +66,13 @@ jobs:
             return res.json();
           }
 
+          async function computeSha256(url) {
+            const res = await fetch(url, { headers: { 'User-Agent': 'I-Step-Catalog-Builder' } });
+            if (!res.ok) throw new Error(`HTTP ${res.status} downloading ${url}`);
+            const buf = Buffer.from(await res.arrayBuffer());
+            return crypto.createHash('sha256').update(buf).digest('hex');
+          }
+
           function fixRelativeUrls(item, repo, ref, basePath = '') {
             const prefix = `${GH_RAW}${repo}/${ref}/${basePath}`;
             if (item.artifact && item.artifact.url && !item.artifact.url.startsWith('http')) {
@@ -76,8 +84,16 @@ jobs:
             return item;
           }
 
+          function isValidEntry(c) {
+            return c && c.id && c.version && c.kind &&
+              c.artifact && typeof c.artifact.url === 'string' &&
+              c.artifact.url.startsWith('http') &&
+              typeof c.artifact.sha256 === 'string' &&
+              c.artifact.sha256.length === 64;
+          }
+
           function filterComponents(all, matchTerms, excludeTerms) {
-            let list = all.filter(c => c && c.id && c.artifact && c.artifact.url);
+            let list = all.filter(isValidEntry);
             if (excludeTerms) {
               list = list.filter(c => !excludeTerms.some(t => c.id.toLowerCase().includes(t.toLowerCase())));
             }
@@ -107,7 +123,7 @@ jobs:
             const collected = new Map();
             const addItems = (items) => {
               for (const item of items) {
-                if (!item || !item.id || !item.artifact || !item.artifact.url) continue;
+                if (!isValidEntry(item)) continue;
                 item.sourceTitle = 'I-Step';
                 const prev = collected.get(item.id);
                 if (!prev || cmpVer(item.version, prev.version) >= 0) {
@@ -140,22 +156,34 @@ jobs:
                   if (catAsset) {
                     const data = await fetchJson(catAsset.browser_download_url);
                     if (Array.isArray(data.components)) {
-                      comps.push(...data.components.map(c => fixRelativeUrls(c, src.repo, rel.tag_name)));
+                      for (const rawC of data.components) {
+                        const c = fixRelativeUrls(rawC, src.repo, rel.tag_name);
+                        if (c.artifact && c.artifact.url && !c.artifact.sha256) {
+                          try { c.artifact.sha256 = await computeSha256(c.artifact.url); } catch (_) {}
+                        }
+                        comps.push(c);
+                      }
                     }
                   } else {
                     for (const a of assets) {
-                      const m = a.name.match(/^([a-zA-Z0-9_-]+)@([0-9.]+)\.(tgz|tar\.gz|mgu)$/);
+                      const m = a.name.match(/^([a-zA-Z0-9_-]+)@([0-9.]+)\.tgz$/);
                       if (m) {
                         const [, id, version] = m;
                         if (!comps.some(c => c.id === id)) {
-                          comps.push({
-                            id,
-                            title: id.replace(/^[a-z0-9]+_/, '').replace(/[-_]/g, ' '),
-                            version,
-                            kind: id.includes('-') && !id.includes('_') ? 'tool' : 'app',
-                            mguHmi: ['ID7'],
-                            artifact: { name: a.name, url: a.browser_download_url, size: a.size }
-                          });
+                          let sha256 = (a.digest && a.digest.startsWith('sha256:')) ? a.digest.slice(7) : '';
+                          if (!sha256) {
+                            try { sha256 = await computeSha256(a.browser_download_url); } catch (_) {}
+                          }
+                          if (sha256) {
+                            comps.push({
+                              id,
+                              title: id.replace(/^[a-z0-9]+_/, '').replace(/[-_]/g, ' '),
+                              version,
+                              kind: id.includes('-') && !id.includes('_') ? 'tool' : 'app',
+                              mguHmi: ['ID7'],
+                              artifact: { name: a.name, url: a.browser_download_url, sha256, size: a.size }
+                            });
+                          }
                         }
                       }
                     }
