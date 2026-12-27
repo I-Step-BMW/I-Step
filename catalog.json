@@ -465,7 +465,7 @@
       "mguHmi": [
         "ID7"
       ],
-      "icon": "jap_ridetube.png",
+      "icon": "https://raw.githubusercontent.com/JustAnotherPU/ridetube/catalog/jap_ridetube.png",
       "iconSha256": "afbf63c28de964d4f249f062bdbddf853fe1e676cc8d62f59028ea0f1c6a9876",
       "sourceTitle": "I-Step"
     },
@@ -724,7 +724,7 @@
         "name": "aurelm_apex_chase@1.0.0.tgz",
         "size": 570128,
         "sha256": "21c78f14db74f9e08210862fa16d100e9af010244933c769bb9083764267c02b",
-        "url": "packages/aurelm_apex_chase@1.0.0.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_apex_chase@1.0.0.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -742,7 +742,7 @@
         "name": "aurelm_blackjack@1.0.1.tgz",
         "size": 573880,
         "sha256": "128e7261e22a43d3d441c998a694a3891cc171cec16d20aa1740bcfd5b6c6fd5",
-        "url": "packages/aurelm_blackjack@1.0.1.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_blackjack@1.0.1.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -760,7 +760,7 @@
         "name": "aurelm_lap_record@1.0.0.tgz",
         "size": 574607,
         "sha256": "f3923efc0a55b9b08a1feb34ff8583de2a320d64a6472e26ce6e37539bef0b31",
-        "url": "packages/aurelm_lap_record@1.0.0.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_lap_record@1.0.0.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -778,7 +778,7 @@
         "name": "aurelm_lucky_sevens@1.1.0.tgz",
         "size": 573862,
         "sha256": "e5ab4ccce1f2f9159eaba91c251caa3c2485b4daf08ee812517000303557708a",
-        "url": "packages/aurelm_lucky_sevens@1.1.0.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_lucky_sevens@1.1.0.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -796,7 +796,7 @@
         "name": "aurelm_pinball@1.0.1.tgz",
         "size": 577802,
         "sha256": "3be0eccdcb00e908dc45d4c9597a56a3cd2e3be1a5d35218c2782aba8e50a374",
-        "url": "packages/aurelm_pinball@1.0.1.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_pinball@1.0.1.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -814,7 +814,7 @@
         "name": "aurelm_pit_wall@1.0.0.tgz",
         "size": 565262,
         "sha256": "63053576847bc45d1a76a43d77cc11cf33a7d1d4f64307eb8a48de6bc952de31",
-        "url": "packages/aurelm_pit_wall@1.0.0.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_pit_wall@1.0.0.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -832,7 +832,7 @@
         "name": "aurelm_ridge_duel@1.0.1.tgz",
         "size": 577789,
         "sha256": "2c6d8790aa914dd935f0d96035a2616b0317473d87f4797e591d1004a548bcc9",
-        "url": "packages/aurelm_ridge_duel@1.0.1.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_ridge_duel@1.0.1.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -850,7 +850,7 @@
         "name": "aurelm_snake@1.0.0.tgz",
         "size": 557582,
         "sha256": "bc2e4a76023e0b2a778e722d69aed4ad90a9b7eb21324d624f13fd54ef61c014",
-        "url": "packages/aurelm_snake@1.0.0.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_snake@1.0.0.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -868,7 +868,7 @@
         "name": "aurelm_solitaire@1.0.0.tgz",
         "size": 570552,
         "sha256": "742ed7f80b4169341a68675aa226b445398f24898f39906f53e6358aae980c3e",
-        "url": "packages/aurelm_solitaire@1.0.0.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_solitaire@1.0.0.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -886,7 +886,7 @@
         "name": "aurelm_street_siege@1.1.0.tgz",
         "size": 576692,
         "sha256": "2963f545b959e9d009a68bb19edcf0ae0fce5b53cff3768f1341f4911d6fc49e",
-        "url": "packages/aurelm_street_siege@1.1.0.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_street_siege@1.1.0.tgz"
       },
       "uninstallable": true,
       "sourceTitle": "I-Step"
@@ -904,9 +904,920 @@
         "name": "aurelm_track_defender@1.0.0.tgz",
         "size": 564807,
         "sha256": "14f972b3cd7e41e0addff451164226b90cf25ff69f27a71d63b2449018dec378",
-        "url": "packages/aurelm_track_defender@1.0.0.tgz"
+        "url": "https://raw.githubusercontent.com/aurelmarius/bmw-games/main/packages/aurelm_track_defender@1.0.0.tgz"
       },
       "uninstallable": true,
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "easy_bimmer_media",
+      "kind": "app",
+      "path": "apps/easy_bimmer_media",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "tools/media-catalog-app/build.py",
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/media-catalog-app",
+          "tools/auto-language",
+          "kit/runtime",
+          "kit/platform",
+          "kit/localization",
+          "kit/tools/build.py",
+          "kit/tools/pack_data.py",
+          "kit/tools/localize.py",
+          "kit/tools/oapgen",
+          "kit/tools/locale-revisions.json",
+          "LICENSE",
+          "oap-sdk"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.10",
+        "mgu-inputgate": "1.0.0",
+        "mgu-updater": "0.8.40"
+      },
+      "id": "mgu_unified",
+      "kind": "app",
+      "path": "apps/mgu_unified",
+      "build": {
+        "python": "tools/build_protected_auto.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/build_protected_auto.py",
+          "tools/auto-language",
+          "tools/protected-apps/kit",
+          "oap-sdk"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "cluster_centre",
+      "kind": "app",
+      "path": "third_party/eroobeeroo-cluster/apps/cluster_centre",
+      "manifest": "app.json",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "tools/build_source_ru.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/build_source_ru.py",
+          "tools/auto-language",
+          "tools/source-apps",
+          "third_party/eroobeeroo-cluster/kit",
+          "third_party/eroobeeroo-cluster/shared",
+          "oap-sdk"
+        ]
+      },
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "cluster-render": "0.8.0"
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "cluster_info",
+      "kind": "app",
+      "path": "third_party/eroobeeroo-cluster/apps/cluster_info",
+      "manifest": "app.json",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "tools/build_source_ru.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/build_source_ru.py",
+          "tools/auto-language",
+          "tools/source-apps",
+          "third_party/eroobeeroo-cluster/kit",
+          "third_party/eroobeeroo-cluster/shared",
+          "oap-sdk"
+        ]
+      },
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "cluster-render": "0.4.2"
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "cluster_layouts",
+      "kind": "app",
+      "path": "third_party/eroobeeroo-cluster/apps/cluster_layouts",
+      "manifest": "app.json",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "tools/build_source_ru.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/build_source_ru.py",
+          "tools/auto-language",
+          "tools/source-apps",
+          "third_party/eroobeeroo-cluster/kit",
+          "third_party/eroobeeroo-cluster/shared",
+          "oap-sdk"
+        ]
+      },
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "cluster-render": "0.8.0"
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "cluster_themes",
+      "kind": "app",
+      "path": "third_party/bimmer-lab/apps/cluster_themes",
+      "manifest": "app.json",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "tools/build_source_ru.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/build_source_ru.py",
+          "tools/auto-language",
+          "tools/source-apps",
+          "third_party/bimmer-lab/kit",
+          "third_party/bimmer-lab/shared",
+          "oap-sdk"
+        ]
+      },
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "cluster-render": "0.5.1"
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "idrive_hud_widgets",
+      "kind": "app",
+      "path": "third_party/bimmer-lab/apps/idrive_hud_widgets",
+      "manifest": "app.json",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "tools/build_source_ru.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/build_source_ru.py",
+          "tools/auto-language",
+          "tools/source-apps",
+          "third_party/bimmer-lab/kit",
+          "third_party/bimmer-lab/shared",
+          "oap-sdk"
+        ]
+      },
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "cluster-render": "0.5.1"
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "oap-driverecorder-next",
+      "kind": "app",
+      "path": "third_party/iteriodev-drive-recorder/app",
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "iteriodev_seats",
+      "kind": "app",
+      "path": "third_party/iteriodev-seats/app",
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "exhaust_flap",
+      "kind": "app",
+      "path": "third_party/evangoyuk-exhaust",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "third_party/evangoyuk-exhaust/build.py",
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/auto-language",
+          "oap-sdk"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "iteriodev_turnview",
+      "kind": "app",
+      "path": "third_party/iteriodev-turnview/app",
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "aurelm_speed_camera_warning",
+      "kind": "app",
+      "path": "third_party/andrug05-speedcam/app",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "node": "tools/prebuilt_package.js",
+        "args": [
+          "{dir}"
+        ],
+        "output": "{dir}/{id}@{version}.tgz",
+        "shared": [
+          "tools/prebuilt_package.js"
+        ]
+      },
+      "requires": {
+        "idrive7-renderd": "2.1.20",
+        "mgu-inputgate": "1.3.0",
+        "bmwcaminfo-voice": "0.1.64",
+        "speedcam-cluster": "0.1.1",
+        "cluster-render": "0.5.7",
+        "mgu-uplink": "0.7.11",
+        "mgu-updater": "0.8.40"
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "aref_carcare",
+      "kind": "app",
+      "path": "third_party/community/utility/aref/apps/aref_carcare",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Обслуживание",
+          "description": "История и напоминания об обслуживании автомобиля. Автор: Aref."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/aref/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/aref/LICENSE"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "aref_carwatch",
+      "kind": "app",
+      "path": "third_party/community/utility/aref/apps/aref_carwatch",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Контроль автомобиля",
+          "description": "Пропуски зажигания, ошибки и журнал поездок в одном приложении. Автор: Aref."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/aref/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/aref/LICENSE"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "aref_eta",
+      "kind": "app",
+      "path": "third_party/community/utility/aref/apps/aref_eta",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "cluster-render": "0.8.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Время прибытия",
+          "description": "Время прибытия и оставшийся путь Apple Maps из CarPlay на приборной панели. Автор: Aref."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/aref/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/aref/LICENSE",
+          "third_party/community/utility/aref/apps/aref_carlyrics"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "aref_carlyrics",
+      "kind": "app",
+      "path": "third_party/community/utility/aref/apps/aref_carlyrics",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "cluster-render": "0.8.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Текст песни",
+          "description": "Текст текущей песни с синхронизацией и обложкой. Нужен Интернет через Магазин. Автор: Aref."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/aref/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/aref/LICENSE"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "adam_carlogs",
+      "kind": "app",
+      "path": "third_party/community/utility/pingu/apps/adam_carlogs",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "adam-carlogs-d": "0.2.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Журналы автомобиля",
+          "description": "Сбор диагностических журналов в архив и передача на телефон через точку доступа автомобиля. Автор: pinguinooo."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/pingu/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/pingu/LICENSE"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "perea_mhd_flex",
+      "kind": "app",
+      "path": "third_party/community/utility/perea/apps/perea_mhd_flex",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7",
+        "ID8"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Состав топлива",
+          "description": "Просмотр содержания этанола и расчёт заправки. Совместимость датчиков и MHD зависит от автомобиля. Автор: Alex Perea."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/perea/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/perea/LICENSE",
+          "third_party/community/utility/perea/NOTICE.zh-CN.md",
+          "third_party/community/utility/perea/THIRD_PARTY_NOTICES.md"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "adam-carlogs-d",
+      "kind": "tool",
+      "path": "third_party/community/utility/pingu/native/adam-carlogs-d",
+      "texts": {
+        "ru": {
+          "title": "Служба журналов автомобиля",
+          "description": "Сбор журналов только для Car Logs. Запускается по запросу приложения; автор: pinguinooo."
+        }
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "iabadia_m_arcade",
+      "kind": "app",
+      "path": "tools/community/utility/arcade-package",
+      "build": "unit",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/assets/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "mgu-render": "0.6.9"
+      },
+      "texts": {
+        "ru": {
+          "title": "M Arcade",
+          "description": "Шесть игр для использования на стоянке; автоматическая блокировка в движении не реализована автором. Автор: iAbadia."
+        }
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "sys_monitor",
+      "kind": "app",
+      "path": "third_party/community/core/hexlay-monitor/apps/sys_monitor",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "description": "Загрузка процессора, память и процессы ГУ. Только чтение; автор hexlay.",
+      "texts": {
+        "ru": {
+          "title": "Монитор системы",
+          "description": "Загрузка процессора, память и процессы ГУ. Только чтение; автор hexlay."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/hexlay-monitor",
+          "oap-sdk"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "dpf_monitor",
+      "kind": "app",
+      "title": "DPF Monitor",
+      "version": "0.2.8",
+      "path": "apps/dpf_monitor",
+      "icon": "https://raw.githubusercontent.com/NamelsMissing/mgu-apps/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.6",
+        "mgu-inputgate": "1.0.0"
+      },
+      "build": {
+        "python": "tools/build_store_app.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz"
+      },
+      "repo": "NamelsMissing/mgu-apps",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "equalizer",
+      "kind": "app",
+      "path": "third_party/community/core/namelsmissing/apps/equalizer",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.6",
+        "mgu-inputgate": "1.0.0",
+        "mgu-equalizer-dsp": "0.4.2"
+      },
+      "description": "15-полосный эквалайзер CarPlay/PCM. Требует службу DSP; не обрабатывает радио и Bluetooth. Автор NamelsMissing.",
+      "texts": {
+        "ru": {
+          "title": "Эквалайзер DSP",
+          "description": "15-полосный эквалайзер CarPlay/PCM. Требует службу DSP; не обрабатывает радио и Bluetooth. Автор NamelsMissing."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/namelsmissing",
+          "oap-sdk"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "gif_home",
+      "kind": "app",
+      "path": "third_party/community/core/namelsmissing/apps/gif_home",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "mgu-gif-net": "0.1.0"
+      },
+      "description": "Анимированный виджет BMW, библиотека GIF и загрузка с телефона по локальной сети. Автор NamelsMissing.",
+      "texts": {
+        "ru": {
+          "title": "GIF на главном экране",
+          "description": "Анимированный виджет BMW, библиотека GIF и загрузка с телефона по локальной сети. Автор NamelsMissing."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/namelsmissing",
+          "oap-sdk"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "spotify",
+      "kind": "app",
+      "path": "third_party/community/core/hexlay-custom/apps/spotify",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "description": "Пульт Spotify Connect для существующего устройства воспроизведения. Нужны Spotify Premium и интернет. Автор hexlay.",
+      "texts": {
+        "ru": {
+          "title": "Spotify Connect",
+          "description": "Пульт Spotify Connect для существующего устройства воспроизведения. Нужны Spotify Premium и интернет. Автор hexlay."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/hexlay-custom",
+          "oap-sdk"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "m_copilot",
+      "kind": "app",
+      "path": "third_party/community/core/hexlay-custom/apps/m_copilot",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "mgu-updater": "0.8.40"
+      },
+      "description": "ИИ-помощник с чтением данных автомобиля. Нужны собственный ключ API и интернет; по запросу данные передаются выбранному провайдеру. Автор hexlay.",
+      "texts": {
+        "ru": {
+          "title": "M-Copilot",
+          "description": "ИИ-помощник с чтением данных автомобиля. Нужны собственный ключ API и интернет; по запросу данные передаются выбранному провайдеру. Автор hexlay."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/hexlay-custom",
+          "oap-sdk"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "cluster_metrics",
+      "kind": "app",
+      "path": "third_party/community/core/cluster-plus/apps/cluster_metrics",
+      "manifest": "app.json",
+      "icon": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "cluster-render": "0.4.0",
+        "mgu-updater": "0.8.40"
+      },
+      "description": "Дополнительная телеметрия панели и HUD. Разработка продолжается; автор chyiz проверял только G30 530e ID7. Не используйте одновременно с другими наложениями на те же области.",
+      "texts": {
+        "ru": {
+          "title": "Cluster+",
+          "description": "Дополнительная телеметрия панели и HUD. Разработка продолжается; автор chyiz проверял только G30 530e ID7. Не используйте одновременно с другими наложениями на те же области."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/cluster-plus",
+          "oap-sdk"
+        ]
+      },
+      "repo": "DarkMuse1/idrive7-apps-ru",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "vr_xdrive",
+      "kind": "app",
+      "path": "apps/vr_xdrive",
+      "icon": "https://raw.githubusercontent.com/asloocod/bmw-mgu-apps-public/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "kit/tools/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz"
+      },
+      "repo": "asloocod/bmw-mgu-apps-public",
+      "ref": "main",
+      "sourceTitle": "I-Step"
+    },
+    {
+      "id": "vr_strobe",
+      "kind": "app",
+      "path": "apps/vr_strobe",
+      "icon": "https://raw.githubusercontent.com/asloocod/bmw-mgu-apps-public/main/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "kit/tools/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz"
+      },
+      "repo": "asloocod/bmw-mgu-apps-public",
+      "ref": "main",
       "sourceTitle": "I-Step"
     }
   ]
