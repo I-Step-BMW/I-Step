@@ -217,3 +217,10 @@ jobs:
           git add catalog.json
           git diff --staged --quiet || git commit -m "Auto-update catalog.json"
           git push
+
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view catalog >/dev/null 2>&1 || gh release create catalog --title "I-Step" --notes "Auto-updated I-Step catalog"
+          gh release upload catalog catalog.json --clobber
