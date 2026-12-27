@@ -29,23 +29,23 @@ jobs:
 
           const DIRECT_URLS = [
             { url: H + 'elet' + '.ai/7' },
-            { url: H + 'mgunlock' + '.pro/apps', include: ['drivetube'] },
+            { url: H + 'mgunlock' + '.pro/apps', match: ['drivetube'] },
             { url: GH_RAW + 'DarkMuse1/idrive7-apps-ru/main/community-media/catalog.json', repo: 'DarkMuse1/idrive7-apps-ru', ref: 'main', basePath: 'community-media/' }
           ];
 
           const GITHUB_RELEASES = [
             { repo: 'JustAnotherPU/ridetube' },
-            { repo: 'skalitov-bit/bmwcaminfo' },
             { repo: 'aurelmarius/bmw-games' },
-            { repo: 'Paget96/Paget96-Garage', include: ['p96_activesound'] }
+            { repo: 'skalitov-bit/bmwcaminfo' },
+            { repo: 'Paget96/Paget96-Garage', match: ['activesound'] }
           ];
 
           const GITHUB_BRANCHES = [
             { repo: 'DarkMuse1/idrive7-apps-ru', branch: 'main' },
             { repo: 'loenne007/idrive-enginesound', branch: 'main' },
-            { repo: 'NamelsMissing/mgu-apps', branch: 'main', include: ['heating_comfort', 'dpf_monitor'] },
-            { repo: 'asloocod/bmw-mgu-apps-public', branch: 'main', include: ['vr_xdrive', 'vr_strobe'] },
-            { repo: 'eroobeeroo/idrive7-apps', branch: 'main', include: ['light_show'] }
+            { repo: 'NamelsMissing/mgu-apps', branch: 'main', match: ['heating', 'dpf'] },
+            { repo: 'asloocod/bmw-mgu-apps-public', branch: 'main', match: ['xdrive', 'strobe'] },
+            { repo: 'eroobeeroo/idrive7-apps', branch: 'main', match: ['light_show', 'lightshow'] }
           ];
 
           async function fetchJson(url) {
@@ -73,8 +73,8 @@ jobs:
             return item;
           }
 
-          function filterComponents(all, include) {
-            if (!include) return all;
+          function filterComponents(all, matchTerms) {
+            if (!matchTerms) return all;
             const map = new Map(all.map(c => [c.id, c]));
             const needed = new Set();
             function addWithDeps(id) {
@@ -87,38 +87,57 @@ jobs:
                 }
               }
             }
-            for (const id of include) addWithDeps(id);
+            for (const c of all) {
+              const hay = `${c.id} ${c.title || ''}`.toLowerCase();
+              if (matchTerms.some(term => hay.includes(term.toLowerCase()))) {
+                addWithDeps(c.id);
+              }
+            }
             return all.filter(c => needed.has(c.id));
           }
 
-          async function parseMguRepo(repo, branch) {
-            const repoJson = await fetchJson(`${GH_RAW}${repo}/${branch}/mgu-repo.json`);
+          async function scanRepoTree(repo, branch) {
             const comps = [];
-            if (Array.isArray(repoJson.components)) {
-              return repoJson.components.map(c => fixRelativeUrls(c, repo, branch));
-            }
-            const appList = Array.isArray(repoJson.apps) ? repoJson.apps : Object.values(repoJson.apps || {});
-            for (const entry of appList) {
-              let p = typeof entry === 'string' ? entry : (entry.path || entry.dir || entry.appPath || entry.id);
-              if (!p) continue;
-              if (!p.includes('/')) p = `apps/${p}`;
-              try {
-                const appJson = await fetchJson(`${GH_RAW}${repo}/${branch}/${p}/app.json`);
-                comps.push({ ...appJson, kind: 'app', repo, ref: branch, appPath: p });
-              } catch (e) {
-                console.error('Skip app:', repo, p, e.message);
+            try {
+              const repoJson = await fetchJson(`${GH_RAW}${repo}/${branch}/mgu-repo.json`);
+              if (Array.isArray(repoJson.components)) {
+                return repoJson.components.map(c => fixRelativeUrls(c, repo, branch));
               }
-            }
-            const toolList = Array.isArray(repoJson.native) ? repoJson.native : Object.values(repoJson.native || {});
-            for (const entry of toolList) {
-              let p = typeof entry === 'string' ? entry : (entry.path || entry.dir || entry.appPath || entry.id);
-              if (!p) continue;
-              if (!p.includes('/')) p = `native/${p}`;
-              try {
-                const compJson = await fetchJson(`${GH_RAW}${repo}/${branch}/${p}/component.json`);
-                comps.push({ ...compJson, kind: 'tool', optional: true, repo, ref: branch, appPath: p });
-              } catch (e) {
-                console.error('Skip tool:', repo, p, e.message);
+            } catch (_) {}
+
+            const treeData = await fetchJson(`${GH_API}${repo}/git/trees/${branch}?recursive=1`);
+            const files = (treeData.tree || []).filter(f => f.type === 'blob');
+
+            for (const f of files) {
+              if (f.path.endsWith('/app.json') || f.path.endsWith('/mgu-app.json')) {
+                const dir = f.path.replace(/\/[^/]+$/, '');
+                try {
+                  const appJson = await fetchJson(`${GH_RAW}${repo}/${branch}/${f.path}`);
+                  if (appJson && appJson.id) {
+                    comps.push({
+                      ...appJson,
+                      kind: 'app',
+                      repo,
+                      ref: branch,
+                      appPath: dir
+                    });
+                  }
+                } catch (_) {}
+              } else if (f.path.endsWith('/component.json')) {
+                const dir = f.path.replace(/\/[^/]+$/, '');
+                try {
+                  const compJson = await fetchJson(`${GH_RAW}${repo}/${branch}/${f.path}`);
+                  if (compJson && compJson.id) {
+                    comps.push({
+                      ...compJson,
+                      kind: 'tool',
+                      optional: true,
+                      repo,
+                      ref: branch,
+                      appPath: dir
+                    });
+                  }
+                } catch (_) {}
               }
             }
             return comps;
@@ -130,9 +149,7 @@ jobs:
               for (const item of items) {
                 if (!item || !item.id) continue;
                 item.sourceTitle = 'I-Step';
-                if (!collected.has(item.id) || item.kind === 'app') {
-                  collected.set(item.id, item);
-                }
+                collected.set(item.id, item);
               }
             };
 
@@ -141,7 +158,7 @@ jobs:
                 const data = await fetchJson(src.url);
                 if (Array.isArray(data.components)) {
                   const items = data.components.map(c => src.repo ? fixRelativeUrls(c, src.repo, src.ref, src.basePath) : c);
-                  addItems(filterComponents(items, src.include));
+                  addItems(filterComponents(items, src.match));
                   console.log('OK URL:', src.url, items.length);
                 }
               } catch (e) {
@@ -155,29 +172,40 @@ jobs:
                 const comps = [];
                 for (const rel of releases) {
                   if (rel.draft || rel.prerelease) continue;
-                  const catAsset = (rel.assets || []).find(a => ['catalog.json', 'mgu-store.json', 'mgu-repo.json'].includes(a.name));
+                  const assets = rel.assets || [];
+                  const catAsset = assets.find(a => ['catalog.json', 'mgu-store.json', 'mgu-repo.json'].includes(a.name));
                   if (catAsset) {
                     const data = await fetchJson(catAsset.browser_download_url);
                     if (Array.isArray(data.components)) {
                       comps.push(...data.components.map(c => fixRelativeUrls(c, src.repo, rel.tag_name)));
                     }
-                  }
-                }
-                if (comps.length === 0) {
-                  for (const fname of ['catalog.json', 'mgu-store.json']) {
-                    try {
-                      const data = await fetchJson(`${GH_RAW}${src.repo}/main/${fname}`);
-                      if (Array.isArray(data.components)) {
-                        comps.push(...data.components.map(c => fixRelativeUrls(c, src.repo, 'main')));
-                        break;
+                  } else {
+                    for (const a of assets) {
+                      const m = a.name.match(/^([a-zA-Z0-9_-]+)@([0-9.]+)\.(tgz|tar\.gz|mgu)$/);
+                      if (m) {
+                        const [, id, version] = m;
+                        if (!comps.some(c => c.id === id)) {
+                          comps.push({
+                            id,
+                            title: id.replace(/^[a-z0-9]+_/, '').replace(/[-_]/g, ' '),
+                            version,
+                            kind: id.includes('-') && !id.includes('_') ? 'tool' : 'app',
+                            mguHmi: ['ID7'],
+                            artifact: {
+                              name: a.name,
+                              url: a.browser_download_url,
+                              size: a.size
+                            }
+                          });
+                        }
                       }
-                    } catch (_) {}
+                    }
                   }
                 }
                 if (comps.length === 0) {
-                  comps.push(...await parseMguRepo(src.repo, 'main'));
+                  comps.push(...await scanRepoTree(src.repo, 'main'));
                 }
-                addItems(filterComponents(comps, src.include));
+                addItems(filterComponents(comps, src.match));
                 console.log('OK Releases:', src.repo, comps.length);
               } catch (e) {
                 console.error('Failed Releases:', src.repo, e.message);
@@ -197,9 +225,9 @@ jobs:
                   } catch (_) {}
                 }
                 if (comps.length === 0) {
-                  comps = await parseMguRepo(src.repo, src.branch);
+                  comps = await scanRepoTree(src.repo, src.branch);
                 }
-                addItems(filterComponents(comps, src.include));
+                addItems(filterComponents(comps, src.match));
                 console.log('OK Branch:', src.repo, comps.length);
               } catch (e) {
                 console.error('Failed Branch:', src.repo, e.message);
