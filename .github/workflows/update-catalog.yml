@@ -1,0 +1,169 @@
+name: Build I-Step Catalog
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate catalog.json
+        run: |
+          cat << 'EOF' > build.js
+          const fs = require('fs');
+
+          const DIRECT_URLS = [
+            { url: 'https://elet.ai' },
+            { url: 'https://mgunlock.pro', include: ['drivetube'] },
+            { url: 'https://githubusercontent.com' }
+          ];
+
+          const GITHUB_RELEASES = [
+            { repo: 'JustAnotherPU/ridetube' },
+            { repo: 'skalitov-bit/bmwcaminfo' },
+            { repo: 'aurelmarius/bmw-games' },
+            { repo: 'Paget96/Paget96-Garage', include: ['p96_activesound'] }
+          ];
+
+          const GITHUB_BRANCHES = [
+            { repo: 'DarkMuse1/idrive7-apps-ru', branch: 'main' },
+            { repo: 'loenne007/idrive-enginesound', branch: 'main' },
+            { repo: 'NamelsMissing/mgu-apps', branch: 'main', include: ['heating_comfort', 'dpf_monitor'] },
+            { repo: 'asloocod/bmw-mgu-apps-public', branch: 'main', include: ['vr_xdrive', 'vr_strobe'] },
+            { repo: 'eroobeeroo/idrive7-apps', branch: 'main', include: ['light_show'] }
+          ];
+
+          async function fetchJson(url) {
+            const headers = { 'User-Agent': 'I-Step-Catalog-Builder' };
+            if (process.env.GITHUB_TOKEN && url.includes('github.com')) {
+              headers['Authorization'] = `Bearer ${process.env.GITHUB_TOKEN}`;
+            }
+            const res = await fetch(url, { headers });
+            if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+            return res.json();
+          }
+
+          function filterComponents(all, include) {
+            if (!include) return all;
+            const map = new Map(all.map(c => [c.id, c]));
+            const needed = new Set();
+            function addWithDeps(id) {
+              if (needed.has(id) || !map.has(id)) return;
+              needed.add(id);
+              const comp = map.get(id);
+              if (comp.requires) {
+                for (const dep of Object.keys(comp.requires)) {
+                  addWithDeps(dep);
+                }
+              }
+            }
+            for (const id of include) addWithDeps(id);
+            return all.filter(c => needed.has(c.id));
+          }
+
+          async function main() {
+            const collected = new Map();
+            const addItems = (items) => {
+              for (const item of items) {
+                if (!item || !item.id) continue;
+                item.sourceTitle = 'I-Step';
+                if (!collected.has(item.id) || item.kind === 'app') {
+                  collected.set(item.id, item);
+                }
+              }
+            };
+
+            for (const src of DIRECT_URLS) {
+              try {
+                const data = await fetchJson(src.url);
+                if (Array.isArray(data.components)) {
+                  addItems(filterComponents(data.components, src.include));
+                }
+              } catch (e) {
+                console.error('Failed URL:', src.url, e.message);
+              }
+            }
+
+            for (const src of GITHUB_RELEASES) {
+              try {
+                const releases = await fetchJson(`https://github.com{src.repo}/releases`);
+                const comps = [];
+                for (const rel of releases) {
+                  if (rel.draft || rel.prerelease) continue;
+                  const catAsset = (rel.assets || []).find(a => a.name === 'catalog.json');
+                  if (catAsset) {
+                    const data = await fetchJson(catAsset.browser_download_url);
+                    if (Array.isArray(data.components)) comps.push(...data.components);
+                  }
+                }
+                addItems(filterComponents(comps, src.include));
+              } catch (e) {
+                console.error('Failed Releases:', src.repo, e.message);
+              }
+            }
+
+            for (const src of GITHUB_BRANCHES) {
+              try {
+                const repoJson = await fetchJson(`https://githubusercontent.com{src.repo}/${src.branch}/mgu-repo.json`);
+                const comps = [];
+                for (const entry of (repoJson.apps || [])) {
+                  const path = typeof entry === 'string' ? entry : entry.path;
+                  const appJson = await fetchJson(`https://githubusercontent.com{src.repo}/${src.branch}/${path}/app.json`);
+                  comps.push({
+                    ...appJson,
+                    kind: 'app',
+                    repo: src.repo,
+                    ref: src.branch,
+                    appPath: path
+                  });
+                }
+                for (const entry of (repoJson.native || [])) {
+                  const path = typeof entry === 'string' ? entry : entry.path;
+                  const compJson = await fetchJson(`https://githubusercontent.com{src.repo}/${src.branch}/${path}/component.json`);
+                  comps.push({
+                    ...compJson,
+                    kind: 'tool',
+                    optional: true,
+                    repo: src.repo,
+                    ref: src.branch,
+                    appPath: path
+                  });
+                }
+                addItems(filterComponents(comps, src.include));
+              } catch (e) {
+                console.error('Failed Branch:', src.repo, e.message);
+              }
+            }
+
+            const out = {
+              schema: 2,
+              name: 'I-Step',
+              components: Array.from(collected.values())
+            };
+            fs.writeFileSync('catalog.json', JSON.stringify(out, null, 2));
+            console.log(`Built catalog.json with ${out.components.length} components.`);
+          }
+
+          main();
+          EOF
+          GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }} node build.js
+          rm build.js
+
+      - name: Commit updated catalog.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add catalog.json
+          git diff --staged --quiet || git commit -m "Auto-update catalog.json"
+          git push
