@@ -1,0 +1,231 @@
+name: Build I-Step Catalog
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate catalog.json
+        run: |
+          cat << 'EOF' > build.js
+          const fs = require('fs');
+          const crypto = require('crypto');
+
+          const H = 'https://';
+          const GH_API = H + 'api.github' + '.com/repos/';
+          const GH_RAW = H + 'raw.githubusercontent' + '.com/';
+
+          const DIRECT_URLS = [
+            { url: H + 'elet' + '.ai/7' },
+            { url: H + 'mgunlock' + '.pro/apps', match: ['drivetube'] },
+            {
+              url: GH_RAW + 'DarkMuse1/idrive7-apps-ru/main/community-media/catalog.json',
+              repo: 'DarkMuse1/idrive7-apps-ru',
+              ref: 'main',
+              basePath: 'community-media/'
+            }
+          ];
+
+          const GITHUB_RELEASES = [
+            { repo: 'JustAnotherPU/ridetube' },
+            { repo: 'aurelmarius/bmw-games' },
+            { repo: 'skalitov-bit/bmwcaminfo', exclude: ['slot', 'logo_lab'] },
+            { repo: 'Paget96/Paget96-Garage', match: ['activesound', 'p96-'] },
+            { repo: 'DarkMuse1/idrive7-apps-ru' },
+            { repo: 'loenne007/idrive-enginesound' },
+            { repo: 'NamelsMissing/mgu-apps', match: ['heating', 'wheelheat', 'dpf'] },
+            { repo: 'asloocod/bmw-mgu-apps-public', match: ['xdrive', 'strobe'] },
+            { repo: 'eroobeeroo/idrive7-apps', match: ['light_show', 'lightshow'] }
+          ];
+
+          function cmpVer(a = '0', b = '0') {
+            const pa = String(a).split('.').map(Number);
+            const pb = String(b).split('.').map(Number);
+            for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+              const diff = (pa[i] || 0) - (pb[i] || 0);
+              if (diff !== 0) return diff;
+            }
+            return 0;
+          }
+
+          async function fetchJson(url) {
+            const headers = { 'User-Agent': 'I-Step-Catalog-Builder' };
+            if (process.env.GITHUB_TOKEN && url.includes('github.com')) {
+              headers['Authorization'] = `Bearer ${process.env.GITHUB_TOKEN}`;
+            }
+            const res = await fetch(url, { headers });
+            if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+            return res.json();
+          }
+
+          async function computeSha256(url) {
+            const res = await fetch(url, { headers: { 'User-Agent': 'I-Step-Catalog-Builder' } });
+            if (!res.ok) throw new Error(`HTTP ${res.status} downloading ${url}`);
+            const buf = Buffer.from(await res.arrayBuffer());
+            return crypto.createHash('sha256').update(buf).digest('hex');
+          }
+
+          function fixRelativeUrls(item, repo, ref, basePath = '') {
+            const prefix = `${GH_RAW}${repo}/${ref}/${basePath}`;
+            if (item.artifact && item.artifact.url && !item.artifact.url.startsWith('http')) {
+              item.artifact.url = prefix + item.artifact.url.replace(/^\.?\//, '');
+            }
+            if (item.icon && !item.icon.startsWith('http')) {
+              item.icon = prefix + item.icon.replace(/^\.?\//, '');
+            }
+            return item;
+          }
+
+          function isValidEntry(c) {
+            return Boolean(
+              c && c.id && c.kind && c.artifact &&
+              typeof c.artifact.url === 'string' && c.artifact.url.startsWith('http') &&
+              typeof c.artifact.sha256 === 'string' && c.artifact.sha256.length === 64
+            );
+          }
+
+          function filterComponents(all, matchTerms, excludeTerms) {
+            let list = all.filter(isValidEntry);
+            if (excludeTerms) {
+              list = list.filter(c => !excludeTerms.some(t => c.id.toLowerCase().includes(t.toLowerCase())));
+            }
+            if (!matchTerms) return list;
+            const map = new Map(list.map(c => [c.id, c]));
+            const needed = new Set();
+            function addWithDeps(id) {
+              if (needed.has(id) || !map.has(id)) return;
+              needed.add(id);
+              const comp = map.get(id);
+              if (comp.requires) {
+                for (const dep of Object.keys(comp.requires)) {
+                  addWithDeps(dep);
+                }
+              }
+            }
+            for (const c of list) {
+              const hay = `${c.id} ${c.title || ''}`.toLowerCase();
+              if (matchTerms.some(term => hay.includes(term.toLowerCase()))) {
+                addWithDeps(c.id);
+              }
+            }
+            return list.filter(c => needed.has(c.id));
+          }
+
+          async function main() {
+            const collected = new Map();
+            const addItems = (items) => {
+              for (const item of items) {
+                if (!isValidEntry(item)) continue;
+                item.sourceTitle = 'I-Step';
+                const prev = collected.get(item.id);
+                if (!prev || cmpVer(item.version, prev.version) >= 0) {
+                  collected.set(item.id, item);
+                }
+              }
+            };
+
+            for (const src of DIRECT_URLS) {
+              try {
+                const data = await fetchJson(src.url);
+                if (Array.isArray(data.components)) {
+                  const items = data.components.map(c => src.repo ? fixRelativeUrls(c, src.repo, src.ref, src.basePath) : c);
+                  addItems(filterComponents(items, src.match, src.exclude));
+                  console.log('OK URL:', src.url);
+                }
+              } catch (e) {
+                console.error('Failed URL:', src.url, e.message);
+              }
+            }
+
+            for (const src of GITHUB_RELEASES) {
+              try {
+                const releases = await fetchJson(`${GH_API}${src.repo}/releases`);
+                const comps = [];
+                for (const rel of releases) {
+                  if (rel.draft || rel.prerelease) continue;
+                  const assets = rel.assets || [];
+                  const catAsset = assets.find(a => ['catalog.json', 'mgu-store.json', 'mgu-repo.json'].includes(a.name));
+                  if (catAsset) {
+                    const data = await fetchJson(catAsset.browser_download_url);
+                    if (Array.isArray(data.components)) {
+                      for (const rawC of data.components) {
+                        const c = fixRelativeUrls(rawC, src.repo, rel.tag_name);
+                        if (c.artifact && c.artifact.url && !c.artifact.sha256) {
+                          try { c.artifact.sha256 = await computeSha256(c.artifact.url); } catch (_) {}
+                        }
+                        comps.push(c);
+                      }
+                    }
+                  } else {
+                    for (const a of assets) {
+                      const m = a.name.match(/^([a-zA-Z0-9_-]+)@([0-9.]+)\.tgz$/);
+                      if (m) {
+                        const [, id, version] = m;
+                        if (!comps.some(c => c.id === id)) {
+                          let sha256 = (a.digest && a.digest.startsWith('sha256:')) ? a.digest.slice(7) : '';
+                          if (!sha256) {
+                            try { sha256 = await computeSha256(a.browser_download_url); } catch (_) {}
+                          }
+                          if (sha256) {
+                            comps.push({
+                              id,
+                              title: id.replace(/^[a-z0-9]+_/, '').replace(/[-_]/g, ' '),
+                              version,
+                              kind: id.includes('-') && !id.includes('_') ? 'tool' : 'app',
+                              mguHmi: ['ID7'],
+                              artifact: { name: a.name, url: a.browser_download_url, sha256, size: a.size }
+                            });
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                addItems(filterComponents(comps, src.match, src.exclude));
+                console.log('OK Releases:', src.repo, comps.length);
+              } catch (e) {
+                console.error('Failed Releases:', src.repo, e.message);
+              }
+            }
+
+            const out = {
+              schema: 2,
+              name: 'I-Step',
+              components: Array.from(collected.values())
+            };
+            fs.writeFileSync('catalog.json', JSON.stringify(out, null, 2));
+            console.log(`Built catalog.json with ${out.components.length} valid components.`);
+          }
+
+          main();
+          EOF
+          GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }} node build.js
+          rm build.js
+
+      - name: Commit updated catalog.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add catalog.json
+          git diff --staged --quiet || git commit -m "Auto-update catalog.json"
+          git push
+
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view catalog >/dev/null 2>&1 || gh release create catalog --title "I-Step" --notes "Auto-updated I-Step catalog"
+          gh release upload catalog catalog.json --clobber
