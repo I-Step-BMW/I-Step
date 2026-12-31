@@ -24,7 +24,7 @@
       },
       "artifact": {
         "name": "rezka_touch@0.4.103.tgz",
-        "url": "https://elet-updates.elet.ai/store/id7/rezka_touch@0.4.103.tgz",
+        "url": "https://github.com/elet-ai-lab/elet-media/releases/download/v0.4.103/rezka_touch%400.4.103.tgz",
         "sha256": "ff0c7f6cfc0c1ba1c42707a57001a213db417bf147d850ef30e3fdba2cb9aaa2",
         "size": 8062715
       },
@@ -170,7 +170,7 @@
       "optional": true,
       "artifact": {
         "name": "rezka-video-d@0.2.9.tgz",
-        "url": "https://elet-updates.elet.ai/store/id7/rezka-video-d@0.2.9.tgz",
+        "url": "https://github.com/elet-ai-lab/elet-media/releases/download/v0.4.103/rezka-video-d%400.2.9.tgz",
         "sha256": "3e68eaf27208d8d739bdb42a2d1c6999185410600b5bfb833471cee011501047",
         "size": 494495
       },
@@ -198,7 +198,7 @@
       "optional": true,
       "artifact": {
         "name": "rezka-vk-guest@0.2.9.tgz",
-        "url": "https://elet-updates.elet.ai/store/id7/rezka-vk-guest@0.2.9.tgz",
+        "url": "https://github.com/elet-ai-lab/elet-media/releases/download/v0.4.103/rezka-vk-guest%400.2.9.tgz",
         "sha256": "08f935243ead169d0171caadca2059b0d13904033a2a092537a79f6a3599cd41",
         "size": 13499192
       },
@@ -219,7 +219,7 @@
       },
       "artifact": {
         "name": "elet-channel@0.1.2.tgz",
-        "url": "https://elet-updates.elet.ai/store/id7/elet-channel@0.1.2.tgz",
+        "url": "https://github.com/elet-ai-lab/elet-media/releases/download/v0.4.103/elet-channel%400.1.2.tgz",
         "size": 23196,
         "sha256": "dd4614aa2145b3362a8b9c252ae80358c9841ed2f4f185945fde8de6480801c0"
       },
